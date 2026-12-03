@@ -1,0 +1,23 @@
+﻿# IDE
+.vscode/
+.idea/
+
+# Dependencies and build files
+**/node_modules/
+**/target/
+**/dist/
+**/.angular/
+**/coverage/
+
+# Environment and secrets
+.env
+.env.*
+!.env.example
+
+# Local backend configuration containing credentials
+backend/src/main/resources/application.properties
+
+# Logs and system files
+*.log
+.DS_Store
+Thumbs.db

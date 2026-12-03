@@ -1,0 +1,159 @@
+<div class="room-container">
+  @if (isLoading()) {
+    <div class="loading">Loading Room...</div>
+  }
+
+  @if (errorMessage()) {
+    <div class="error-message">
+      {{ errorMessage() }}
+    </div>
+  }
+
+  @if (room() && !isLoading()) {
+    @let r = room()!;
+    <!-- Header -->
+    <header class="room-header">
+      <div class="brand">
+        <h2>KHMER CARD ARENA</h2>
+        <span>THE BATTLE BEGINS</span>
+      </div>
+
+      <div class="room-status">
+        <span class="status-dot" [class.offline]="!connected()"></span>
+        {{ r.status }}
+      </div>
+    </header>
+
+    @if (noticeMessage()) {
+      <div class="notice-banner">{{ noticeMessage() }}</div>
+    }
+
+    <!-- Room Information -->
+    <section class="room-info">
+      <div>
+        <span class="section-label">ROOM CODE</span>
+        <h1>{{ r.roomCode }}</h1>
+        <p>Share this code with your friends</p>
+        <button class="link-btn" (click)="copyCode()">{{ copied() ? 'Copied!' : 'Copy code' }}</button>
+      </div>
+
+      <div class="room-type">
+        <span>ROOM TYPE</span>
+        <strong>{{ r.roomType }}</strong>
+      </div>
+    </section>
+
+    <!-- Player Section -->
+    <section class="players-section">
+      <div class="section-heading">
+        <div>
+          <h2>Players Arena</h2>
+          <p>Baccarat table · waiting for players to join</p>
+        </div>
+
+        <div class="player-count">{{ players().length }} / {{ r.maxPlayers }}</div>
+      </div>
+
+      <div class="players-grid">
+        @for (player of players(); track player.userId) {
+          <div class="player-card">
+            <div class="player-avatar">
+              {{ (player.displayName || player.username).charAt(0).toUpperCase() }}
+            </div>
+
+            <h3>{{ player.displayName || player.username }}</h3>
+
+            <span class="username"> &#64;{{ player.username }} </span>
+
+            @if (player.isHost) {
+              <span class="host-badge"> ★ HOST </span>
+            } @else {
+              <span class="player-badge"> PLAYER </span>
+            }
+          </div>
+        }
+
+        @for (seat of emptySeats(); track $index) {
+          <div class="player-card empty-seat">
+            <div class="player-avatar">+</div>
+
+            <h3>Empty Seat</h3>
+
+            <span class="username"> Waiting for player </span>
+          </div>
+        }
+      </div>
+    </section>
+
+    <!-- Live Room Chat -->
+    @if (isMember() && r.status !== 'FINISHED') {
+      <section class="chat-panel">
+        <div class="chat-header">
+          <span>ROOM CHAT</span>
+          <span class="chat-sub">{{ connected() ? 'Live' : 'Connecting…' }}</span>
+        </div>
+
+        <div class="chat-messages">
+          @if (chatMessages().length === 0) {
+            <p class="chat-empty">Say hi to your friends while waiting!</p>
+          }
+          @for (msg of chatMessages(); track $index) {
+            <div class="chat-line">
+              <strong [class.me]="msg.userId === myUserId()">{{ msg.displayName }}:</strong>
+              <span>{{ msg.text }}</span>
+            </div>
+          }
+        </div>
+
+        <form class="chat-form" (ngSubmit)="sendChat()">
+          <input
+            type="text"
+            name="chatDraft"
+            maxlength="200"
+            [(ngModel)]="chatDraft"
+            placeholder="Message friends in room…"
+          />
+          <button type="submit" [disabled]="!chatDraft.trim()">Send</button>
+        </form>
+      </section>
+    }
+
+    <!-- Actions -->
+    <section class="actions">
+      @if (r.status === 'FINISHED') {
+        <p class="waiting-note">This room has closed because all players left.</p>
+        <button class="leave-btn" (click)="backToLobby()">Back to Lobby</button>
+      } @else if (!isMember()) {
+        @if (r.roomType === 'PUBLIC') {
+          <button class="start-btn" (click)="joinThisPublicRoom()" [disabled]="isJoining()">
+            {{ isJoining() ? 'Joining...' : 'Join Public Table' }}
+          </button>
+        } @else {
+          <p class="waiting-note">You are not seated in this room.</p>
+        }
+        <button class="leave-btn" (click)="backToLobby()">Back to Lobby</button>
+      } @else {
+        @if (isHost()) {
+          <label class="bots-option">
+            <input type="checkbox" [checked]="fillBots()" (change)="toggleBots($event)" />
+            Fill empty seats with bots
+          </label>
+          <button class="start-btn" (click)="startGame()" [disabled]="isStarting()">
+            {{ isStarting() ? 'Starting...' : '♠ Start Baccarat' }}
+          </button>
+        } @else {
+          <p class="waiting-note">Waiting for the host to start the game…</p>
+        }
+
+        <button class="leave-btn" (click)="leaveRoom()" [disabled]="isLeaving()">
+          {{ isLeaving() ? 'Leaving...' : 'Leave Room' }}
+        </button>
+      }
+    </section>
+
+    <!-- Footer -->
+    <footer class="room-footer">
+      <p>GOOD LUCK • PLAY FAIR • HAVE FUN</p>
+    </footer>
+  }
+</div>

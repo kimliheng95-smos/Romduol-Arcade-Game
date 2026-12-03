@@ -1,0 +1,67 @@
+<div class="min-h-screen flex items-center justify-center bg-[#101014] px-4 py-10">
+  <div class="w-full max-w-md rounded-2xl border border-white/10 bg-[#1b1b22] p-8 shadow-2xl">
+    <!-- Logo -->
+    <div class="mb-8 text-center">
+      <div
+        class="mx-auto mb-4 flex h-16 w-16 items-center justify-center rounded-2xl bg-gradient-to-br from-purple-500 to-indigo-700 text-3xl"
+      >
+        🃏
+      </div>
+
+      <h1 class="text-3xl font-bold text-white">Khmer Card Arena</h1>
+      <p class="mt-2 text-sm text-gray-400">Play Baccarat with friends.</p>
+    </div>
+
+    <!-- Login Form -->
+    <form class="space-y-5" (ngSubmit)="onLogin()">
+      <div>
+        <label class="mb-2 block text-sm font-medium text-gray-300"> Username or Email </label>
+
+        <input
+          type="text"
+          name="identifier"
+          [(ngModel)]="identifier"
+          required
+          placeholder="Enter your username or email"
+          class="w-full rounded-xl border border-white/10 bg-[#101014] px-4 py-3 text-white outline-none transition focus:border-purple-500"
+        />
+      </div>
+
+      <div>
+        <label class="mb-2 block text-sm font-medium text-gray-300"> Password </label>
+
+        <input
+          type="password"
+          name="password"
+          [(ngModel)]="password"
+          required
+          placeholder="Enter your password"
+          class="w-full rounded-xl border border-white/10 bg-[#101014] px-4 py-3 text-white outline-none transition focus:border-purple-500"
+        />
+      </div>
+
+      <!-- Error Message -->
+      @if (errorMessage()) {
+        <p class="rounded-lg bg-red-500/10 p-3 text-sm text-red-400">
+          {{ errorMessage() }}
+        </p>
+      }
+
+      <button
+        type="submit"
+        [disabled]="isLoading()"
+        class="w-full rounded-xl bg-gradient-to-r from-purple-600 to-indigo-600 py-3 font-semibold text-white transition hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-50"
+      >
+        {{ isLoading() ? 'Logging in...' : 'Login' }}
+      </button>
+    </form>
+
+    <!-- Register Link -->
+    <p class="mt-6 text-center text-sm text-gray-400">
+      Don't have an account?
+      <a routerLink="/register" class="font-semibold text-purple-400 hover:text-purple-300">
+        Register
+      </a>
+    </p>
+  </div>
+</div>
