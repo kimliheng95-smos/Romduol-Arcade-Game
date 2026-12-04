@@ -19,7 +19,10 @@ describe('Lobby', () => {
     await fixture.whenStable();
   });
 
-  it('should create', () => {
+  it('should create and show all five games', () => {
     expect(component).toBeTruthy();
+    expect(component.games.length).toBe(5);
+    const cards = (fixture.nativeElement as HTMLElement).querySelectorAll('section[aria-label="Games"] a');
+    expect(cards.length).toBe(5);
   });
 });

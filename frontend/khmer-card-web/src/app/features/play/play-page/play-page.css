@@ -1,0 +1,18 @@
+:host {
+  display: block;
+}
+
+.game-canvas {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
+  background: #000;
+  touch-action: none;
+}
+
+.pad-btn {
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+}

@@ -9,10 +9,6 @@ export interface UserResponse {
   email: string;
   displayName: string;
   createdAt: string;
-  chips: number;
-  roundsPlayed: number;
-  roundsWon: number;
-  roundsLost: number;
 }
 
 export interface UpdateProfileRequest {

@@ -25,18 +25,6 @@ public class User {
     @Column(length = 100)
     private String displayName;
 
-    @Column(nullable = false, columnDefinition = "bigint default 10000")
-    private long chips = 10000;
-
-    @Column(nullable = false, columnDefinition = "bigint default 0")
-    private long roundsPlayed = 0;
-
-    @Column(nullable = false, columnDefinition = "bigint default 0")
-    private long roundsWon = 0;
-
-    @Column(nullable = false, columnDefinition = "bigint default 0")
-    private long roundsLost = 0;
-
     private LocalDateTime createdAt;
 
     @PrePersist
@@ -88,35 +76,4 @@ public class User {
         return createdAt;
     }
 
-    public long getChips() {
-        return chips;
-    }
-
-    public void setChips(long chips) {
-        this.chips = chips;
-    }
-
-    public long getRoundsPlayed() {
-        return roundsPlayed;
-    }
-
-    public void setRoundsPlayed(long roundsPlayed) {
-        this.roundsPlayed = roundsPlayed;
-    }
-
-    public long getRoundsWon() {
-        return roundsWon;
-    }
-
-    public void setRoundsWon(long roundsWon) {
-        this.roundsWon = roundsWon;
-    }
-
-    public long getRoundsLost() {
-        return roundsLost;
-    }
-
-    public void setRoundsLost(long roundsLost) {
-        this.roundsLost = roundsLost;
-    }
 }

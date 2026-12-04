@@ -1,11 +1,13 @@
 import { Component, inject, signal } from '@angular/core';
-import { Router, RouterLink } from '@angular/router';
+import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { FormsModule } from '@angular/forms';
 import { Auth } from '../../../core/services/auth';
+import { GameId, getGame } from '../../../core/games/game-registry';
 import { extractErrorMessage } from '../../../core/utils/http-error';
+import { BrandLogo } from '../../../shared/components/brand-logo/brand-logo';
 
 @Component({
-  imports: [RouterLink, FormsModule],
+  imports: [RouterLink, FormsModule, BrandLogo],
   selector: 'app-register',
   styleUrl: './register.css',
   templateUrl: './register.html',
@@ -13,6 +15,9 @@ import { extractErrorMessage } from '../../../core/utils/http-error';
 export class Register {
   private auth = inject(Auth);
   private router = inject(Router);
+  private route = inject(ActivatedRoute, { optional: true });
+
+  readonly selectedGame = signal<GameId | null>(null);
 
   username = '';
   displayName = '';
@@ -24,7 +29,20 @@ export class Register {
   readonly successMessage = signal('');
   readonly isLoading = signal(false);
 
-  register() {
+  constructor() {
+    const qp = this.route?.snapshot?.queryParamMap;
+    const game = getGame(qp?.get('game'));
+    if (game) {
+      this.selectedGame.set(game.id);
+    }
+  }
+
+  queryCarryOver(): Record<string, string> {
+    const game = this.selectedGame();
+    return game ? { game } : {};
+  }
+
+  register(): void {
     this.errorMessage.set('');
     this.successMessage.set('');
 
@@ -63,7 +81,7 @@ export class Register {
         next: (response) => {
           this.isLoading.set(false);
           this.successMessage.set(response.message);
-          void this.router.navigate(['/login']);
+          void this.router.navigate(['/login'], { queryParams: this.queryCarryOver() });
         },
         error: (error) => {
           this.isLoading.set(false);

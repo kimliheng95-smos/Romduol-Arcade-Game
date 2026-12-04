@@ -1,0 +1,261 @@
+@if (info(); as g) {
+  <div class="min-h-screen w-full pb-10 text-white">
+    <header
+      class="lg-enter mx-auto flex max-w-5xl flex-wrap items-center justify-between gap-3 px-5 py-5 sm:px-8"
+    >
+      <app-brand-logo linkTo="/" ariaLabel="Khmer Game Arena home" />
+
+      <nav class="liquid-glass flex flex-wrap items-center gap-1 rounded-xl px-2 py-2" aria-label="Games">
+        @for (other of otherGames; track other.id) {
+          <a
+            [routerLink]="['/play', other.id]"
+            class="rounded-md px-2.5 py-1.5 text-xs transition-colors sm:text-sm"
+            [class]="other.id === g.id ? 'bg-white/15 text-white' : 'text-white/70 hover:text-white'"
+          >
+            <span aria-hidden="true">{{ other.icon }}</span>
+            <span class="hidden sm:inline"> {{ other.title }}</span>
+          </a>
+        }
+      </nav>
+
+      <a
+        routerLink="/lobby"
+        class="liquid-glass rounded-full px-4 py-2 text-sm font-medium text-white transition-colors hover:bg-white/5"
+      >
+        ← All Games
+      </a>
+    </header>
+
+    <main class="mx-auto max-w-5xl px-3 sm:px-8">
+      <!-- HUD -->
+      <section
+        class="lg-enter lg-d1 liquid-glass-surface mb-3 flex flex-wrap items-center justify-between gap-3 rounded-2xl px-4 py-3"
+      >
+        <div class="flex items-center gap-3">
+          <span class="text-2xl" aria-hidden="true">{{ g.icon }}</span>
+          <div>
+            <h1 class="text-lg font-medium leading-tight">
+              {{ g.title }} <span class="text-white/55">· {{ g.titleKm }}</span>
+            </h1>
+            <p class="text-xs text-white/55">{{ g.genre }}</p>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-4 text-sm">
+          <div class="text-center">
+            <p class="text-[10px] uppercase tracking-wider text-white/50">Score</p>
+            <p class="font-mono text-base font-semibold">{{ score() }}</p>
+          </div>
+          <div class="text-center">
+            <p class="text-[10px] uppercase tracking-wider text-white/50">Best</p>
+            <p class="font-mono text-base font-semibold text-amber-300">{{ best() }}</p>
+          </div>
+          <div class="text-center">
+            <p class="text-[10px] uppercase tracking-wider text-white/50">Lives</p>
+            <p class="text-base leading-6" aria-label="Lives left">
+              @for (i of [0, 1, 2]; track i) {
+                <span [class]="heart(i) ? 'text-rose-400' : 'text-white/20'">♥</span>
+              }
+            </p>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-2">
+          <button
+            type="button"
+            (click)="togglePause()"
+            class="liquid-glass cursor-pointer rounded-full px-4 py-2 text-xs font-medium hover:bg-white/10"
+          >
+            {{ paused() ? '▶ Resume' : '⏸ Pause' }}
+          </button>
+          <button
+            type="button"
+            (click)="restart()"
+            class="liquid-glass cursor-pointer rounded-full px-4 py-2 text-xs font-medium hover:bg-white/10"
+          >
+            ⟳ Restart
+          </button>
+        </div>
+      </section>
+
+      <!-- Screen -->
+      <section
+        class="lg-enter lg-d2 relative overflow-hidden rounded-2xl border border-white/10 shadow-2xl"
+        [style.box-shadow]="'0 0 60px ' + g.color + '33'"
+      >
+        <canvas
+          #canvas
+          class="game-canvas block"
+          [attr.aria-label]="g.title + ' game screen'"
+          role="img"
+        ></canvas>
+
+        @if (loading()) {
+          <div class="absolute inset-0 flex items-center justify-center bg-black/70 text-sm text-white/70">
+            Loading {{ g.title }}…
+          </div>
+        }
+
+        @if (showHelp() && !loading() && state() === 'playing') {
+          <div class="absolute inset-0 flex items-center justify-center bg-black/65 p-4">
+            <div class="liquid-glass-surface max-w-md rounded-2xl p-5 text-center">
+              <p class="text-3xl" aria-hidden="true">{{ g.icon }}</p>
+              <h2 class="mt-1 text-xl font-medium">{{ g.title }}</h2>
+              <p class="mt-1 text-sm text-white/65">{{ g.tagline }}</p>
+              <p class="mt-1 text-sm text-white/65">{{ g.taglineKm }}</p>
+              <ul class="mt-3 space-y-1 text-left text-xs text-white/80">
+                @for (c of g.controls; track c.keys) {
+                  <li class="flex justify-between gap-3">
+                    <span class="rounded bg-white/10 px-2 py-0.5 font-mono">{{ c.keys }}</span>
+                    <span class="text-right">{{ c.action }}</span>
+                  </li>
+                }
+                <li class="flex justify-between gap-3">
+                  <span class="rounded bg-white/10 px-2 py-0.5 font-mono">P</span>
+                  <span>Pause</span>
+                </li>
+              </ul>
+              <button
+                type="button"
+                (click)="showHelp.set(false)"
+                class="glass-cta-white mt-4 w-full cursor-pointer py-2.5 text-sm"
+              >
+                Start Playing
+              </button>
+            </div>
+          </div>
+        }
+
+        @if (state() !== 'playing') {
+          <div class="absolute inset-0 flex items-center justify-center bg-black/70 p-4">
+            <div class="liquid-glass-surface max-w-sm rounded-2xl p-6 text-center">
+              <p class="text-4xl" aria-hidden="true">{{ state() === 'won' ? '🏆' : '💥' }}</p>
+              <h2 class="mt-2 text-2xl font-medium">
+                {{ state() === 'won' ? 'You Win!' : 'Game Over' }}
+              </h2>
+              <p class="mt-1 text-sm text-white/65">
+                {{ state() === 'won' ? 'ឈ្នះហើយ!' : 'ចាញ់ហើយ ព្យាយាមម្តងទៀត!' }}
+              </p>
+              <p class="mt-3 font-mono text-lg">Score {{ score() }}</p>
+              @if (score() > 0 && score() >= best()) {
+                <p class="text-xs text-amber-300">New best score!</p>
+              }
+              <div class="mt-4 flex gap-2">
+                <button
+                  type="button"
+                  (click)="restart()"
+                  class="glass-cta-white flex-1 cursor-pointer py-2.5 text-sm"
+                >
+                  Play Again
+                </button>
+                <a
+                  routerLink="/lobby"
+                  class="liquid-glass flex-1 rounded-full py-2.5 text-sm font-medium hover:bg-white/10"
+                >
+                  Other Games
+                </a>
+              </div>
+            </div>
+          </div>
+        }
+      </section>
+
+      <!-- Touch controls (phones / tablets) -->
+      <section class="mt-4 flex items-center justify-between gap-4 px-2 lg:hidden" aria-label="Touch controls">
+        <div class="grid grid-cols-3 grid-rows-3 gap-1.5">
+          <span></span>
+          <button
+            type="button"
+            class="pad-btn liquid-glass h-14 w-14 rounded-xl text-xl"
+            aria-label="Up"
+            (pointerdown)="touch('up', true, $event)"
+            (pointerup)="touch('up', false, $event)"
+            (pointercancel)="touch('up', false, $event)"
+            (pointerleave)="touch('up', false, $event)"
+          >
+            ▲
+          </button>
+          <span></span>
+          <button
+            type="button"
+            class="pad-btn liquid-glass h-14 w-14 rounded-xl text-xl"
+            aria-label="Left"
+            (pointerdown)="touch('left', true, $event)"
+            (pointerup)="touch('left', false, $event)"
+            (pointercancel)="touch('left', false, $event)"
+            (pointerleave)="touch('left', false, $event)"
+          >
+            ◀
+          </button>
+          <span></span>
+          <button
+            type="button"
+            class="pad-btn liquid-glass h-14 w-14 rounded-xl text-xl"
+            aria-label="Right"
+            (pointerdown)="touch('right', true, $event)"
+            (pointerup)="touch('right', false, $event)"
+            (pointercancel)="touch('right', false, $event)"
+            (pointerleave)="touch('right', false, $event)"
+          >
+            ▶
+          </button>
+          <span></span>
+          <button
+            type="button"
+            class="pad-btn liquid-glass h-14 w-14 rounded-xl text-xl"
+            aria-label="Down"
+            (pointerdown)="touch('down', true, $event)"
+            (pointerup)="touch('down', false, $event)"
+            (pointercancel)="touch('down', false, $event)"
+            (pointerleave)="touch('down', false, $event)"
+          >
+            ▼
+          </button>
+          <span></span>
+        </div>
+
+        <div class="flex items-center gap-3">
+          @if (g.touchB) {
+            <button
+              type="button"
+              class="pad-btn liquid-glass h-16 w-16 rounded-full text-xs font-bold"
+              (pointerdown)="touch('b', true, $event)"
+              (pointerup)="touch('b', false, $event)"
+              (pointercancel)="touch('b', false, $event)"
+              (pointerleave)="touch('b', false, $event)"
+            >
+              {{ g.touchB }}
+            </button>
+          }
+          @if (g.touchA) {
+            <button
+              type="button"
+              class="pad-btn liquid-glass h-20 w-20 rounded-full text-xs font-bold"
+              [style.background]="g.color + '55'"
+              (pointerdown)="touch('a', true, $event)"
+              (pointerup)="touch('a', false, $event)"
+              (pointercancel)="touch('a', false, $event)"
+              (pointerleave)="touch('a', false, $event)"
+            >
+              {{ g.touchA }}
+            </button>
+          }
+        </div>
+      </section>
+
+      <!-- How to play -->
+      <section class="lg-enter lg-d3 liquid-glass-surface mt-6 rounded-2xl p-5">
+        <span class="text-xs font-medium uppercase tracking-wider text-white/50">How to play</span>
+        <p class="mt-1 text-sm leading-relaxed text-white/75">{{ g.howTo }}</p>
+        <ul class="mt-3 grid gap-1.5 text-xs text-white/75 sm:grid-cols-2">
+          @for (c of g.controls; track c.keys) {
+            <li class="flex items-center gap-2">
+              <span class="rounded bg-white/10 px-2 py-0.5 font-mono">{{ c.keys }}</span>
+              <span>{{ c.action }}</span>
+            </li>
+          }
+        </ul>
+      </section>
+    </main>
+  </div>
+}
