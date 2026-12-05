@@ -17,26 +17,24 @@ describe('HomeHero', () => {
     await fixture.whenStable();
   });
 
-  it('should create and default to Super Mario featured', () => {
+  it('should create and default to Super Mario split-word slide', () => {
     expect(component).toBeTruthy();
-    expect(component.currentGame().id).toBe('mario');
-    expect(component.games.length).toBe(5);
+    expect(component.currentSlide().id).toBe('mario');
+    expect(component.slides.length).toBe(5);
+    const hostEl = fixture.nativeElement as HTMLElement;
+    expect(hostEl.querySelector('#w1')?.textContent).toContain('SUPER');
+    expect(hostEl.querySelector('#w2')?.textContent).toContain('MARIO');
+    expect(hostEl.querySelectorAll('.bowl').length).toBe(10);
   });
 
-  it('should cycle games, toggle mobile menu, and open the how-to modal', () => {
+  it('should cycle through all 5 game slides', () => {
     component.go(1);
     expect(component.currentIndex()).toBe(1);
+    expect(component.currentSlide().id).toBe('contra');
     component.go(-1);
     expect(component.currentIndex()).toBe(0);
     component.go(-1);
     expect(component.currentIndex()).toBe(4);
-
-    component.toggleMenu();
-    expect(component.menuOpen()).toBe(true);
-
-    component.openRules();
-    expect(component.showRules()).toBe(true);
-    component.closeRules();
-    expect(component.showRules()).toBe(false);
+    expect(component.currentSlide().id).toBe('snake');
   });
 });
