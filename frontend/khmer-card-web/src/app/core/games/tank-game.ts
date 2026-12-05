@@ -67,12 +67,21 @@ export class TankGame extends BaseGame {
   private booms: Boom[] = [];
   private spawned = 0;
   private killed = 0;
+  private stage = 1;
+  private readonly maxStages = 5;
+  private totalEnemies = 14;
   private spawnTimer = 0;
   private respawn = 0;
   private shield = 0;
   private baseAlive = true;
 
   protected reset(): void {
+    this.stage = 1;
+    this.startStage();
+  }
+
+  private startStage(): void {
+    this.totalEnemies = 10 + this.stage * 4;
     this.cells = Array.from({ length: GH }, () => Array<string>(GW).fill(' '));
     LAYOUT.forEach((row, cy) => {
       [...row].forEach((ch, cx) => {
@@ -176,7 +185,7 @@ export class TankGame extends BaseGame {
 
     // enemy spawning
     this.spawnTimer -= dt;
-    if (this.spawned < TOTAL_ENEMIES && this.enemies.length < 4 && this.spawnTimer <= 0) {
+    if (this.spawned < this.totalEnemies && this.enemies.length < 4 && this.spawnTimer <= 0) {
       const x = [0, 180, 380][this.spawned % 3];
       const probe: Tank = { x, y: 0, dir: 2, cooldown: 1, ai: true, think: 0, color: '#bdc3c7' };
       if (!this.tankHitsTank(probe, x, 0)) {
@@ -204,9 +213,15 @@ export class TankGame extends BaseGame {
     this.booms.forEach((b) => (b.t -= dt));
     this.booms = this.booms.filter((b) => b.t > 0);
 
-    if (this.killed >= TOTAL_ENEMIES) {
+    if (this.killed >= this.totalEnemies) {
       this.addScore(1000);
-      this.finish(true);
+      if (this.stage < this.maxStages) {
+        this.stage++;
+        this.sfx('clear');
+        this.startStage();
+      } else {
+        this.finish(true);
+      }
     }
   }
 
@@ -373,12 +388,12 @@ export class TankGame extends BaseGame {
 
     // side panel
     this.text(ctx, 'ENEMY', 20, 40, 14, '#aaa');
-    const left = TOTAL_ENEMIES - this.killed;
+    const left = this.totalEnemies - this.killed;
     for (let i = 0; i < left; i++) {
       ctx.fillStyle = '#bdc3c7';
       ctx.fillRect(20 + (i % 4) * 22, 54 + Math.floor(i / 4) * 18, 14, 12);
     }
-    this.text(ctx, 'STAGE 1', 520 + 20, 40, 14, '#aaa');
+    this.text(ctx, `STAGE ${this.stage}/${this.maxStages}`, 520 + 20, 40, 14, '#aaa');
     this.text(ctx, `LEFT ${left}`, 520 + 20, 64, 14, '#aaa');
   }
 }

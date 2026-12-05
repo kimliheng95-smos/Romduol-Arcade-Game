@@ -54,8 +54,14 @@ export class PacmanGame extends BaseGame {
   private scaredTimer = 0;
   private combo = 0;
   private freeze = 0;
+  private level = 1;
 
   protected reset(): void {
+    this.level = 1;
+    this.startLevel();
+  }
+
+  private startLevel(): void {
     this.grid = PACMAN_MAP.map((r) => r.split(''));
     this.dotsLeft = this.grid.flat().filter((c) => c === '.' || c === 'o').length;
     this.scaredTimer = 0;
@@ -178,7 +184,9 @@ export class PacmanGame extends BaseGame {
         g.wait -= dt;
         continue;
       }
-      this.advance(g, g.scared ? 3 : 4.4, dt, (m) => this.chooseGhost(m as Ghost));
+      this.advance(g, g.scared ? 3 : Math.min(7.5, 4.4 + (this.level - 1) * 0.45), dt, (m) =>
+        this.chooseGhost(m as Ghost),
+      );
     }
     this.collide();
   }
@@ -204,7 +212,9 @@ export class PacmanGame extends BaseGame {
       }
       if (this.dotsLeft <= 0) {
         this.addScore(500);
-        this.finish(true);
+        this.level++;
+        this.sfx('clear');
+        this.startLevel();
       }
     }
   }
@@ -325,6 +335,7 @@ export class PacmanGame extends BaseGame {
       ctx.fillRect(q.x + 2 + (g.dx > 0 ? 1 : 0), q.y - 2, 2, 3);
     }
 
+    this.text(ctx, `LVL ${this.level}`, 12, 22, 13, '#ffeb3b');
     if (this.freeze > 0 && this.state === 'playing') {
       this.text(ctx, 'READY!', OX + (COLS * T) / 2, OY + 10 * T + 6, 16, '#ffeb3b', 'center');
     }

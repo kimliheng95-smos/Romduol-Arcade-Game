@@ -156,19 +156,34 @@ export class ContraGame extends BaseGame {
   private sparks: Spark[] = [];
   private spawnTimer = 0;
 
-  // Stage 1 Defense Wall boss: 2 top cannons + glowing bottom core
+  // Stage 1..3 Defense Wall boss: 2 top cannons + glowing bottom core
+  private stage = 1;
+  private readonly maxStages = 3;
   private cannonHp = [10, 10];
   private coreHp = 45;
   private bossShoot = 0;
 
   protected reset(): void {
+    this.stage = 1;
+    this.weapon = 'N';
+    this.barrier = 0;
+    this.startStage();
+  }
+
+  private startStage(): void {
     this.bridges = [];
     for (const startX of [920, 2040]) {
       for (let i = 0; i < 8; i++) {
         this.bridges.push({ x: startX + i * 40, y: GROUND_Y, w: 40, intact: true, fuse: 0 });
       }
     }
-    this.turrets = TURRET_SPOTS.map(([x, y]) => ({ x, y, hp: 5, shoot: 1 + Math.random(), dead: false }));
+    this.turrets = TURRET_SPOTS.map(([x, y]) => ({
+      x,
+      y,
+      hp: 4 + this.stage,
+      shoot: 1 + Math.random(),
+      dead: false,
+    }));
     this.soldiers = [];
     this.pods = [];
     this.podFlags = POD_TRIGGERS.map(() => false);
@@ -178,11 +193,9 @@ export class ContraGame extends BaseGame {
     this.capsules = [];
     this.sparks = [];
     this.spawnTimer = 0.8;
-    this.cannonHp = [10, 10];
-    this.coreHp = 45;
+    this.cannonHp = [8 + this.stage * 3, 8 + this.stage * 3];
+    this.coreHp = 35 + this.stage * 15;
     this.bossShoot = 1.2;
-    this.weapon = 'N';
-    this.barrier = 0;
     this.cam = 0;
     this.spawnPlayer(60);
   }
@@ -611,11 +624,17 @@ export class ContraGame extends BaseGame {
         this.coreHp--;
         this.sparks.push({ x: b.x, y: b.y, t: 0.12, r: 7 });
         if (this.coreHp <= 0) {
-          this.addScore(5000);
+          this.addScore(3000 + this.stage * 1000);
           for (let k = 0; k < 5; k++) {
             this.sparks.push({ x: BOSS_X + 20 + k * 14, y: 120 + (k % 3) * 50, t: 0.9, r: 42 });
           }
-          this.finish(true);
+          if (this.stage < this.maxStages) {
+            this.stage++;
+            this.sfx('clear');
+            this.startStage();
+          } else {
+            this.finish(true);
+          }
         }
       }
       if (used) b.life = 0;
@@ -850,7 +869,7 @@ export class ContraGame extends BaseGame {
       ctx.fill();
     }
     const wName = this.weapon === 'S' ? 'SPREAD [S]' : this.weapon === 'M' ? 'MACHINE [M]' : 'RIFLE';
-    this.text(ctx, `STAGE 1 · ${wName}`, 70, 20, 11, '#ffe66d');
+    this.text(ctx, `STAGE ${this.stage}/${this.maxStages} · ${wName}`, 70, 20, 11, '#ffe66d');
     if (this.cam >= LEVEL_W - this.W - 80 && this.coreHp > 0) {
       this.text(ctx, 'DESTROY THE DEFENSE WALL!', this.W / 2, 24, 13, '#ff6b6b', 'center');
     }

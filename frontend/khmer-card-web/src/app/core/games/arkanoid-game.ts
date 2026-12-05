@@ -19,10 +19,17 @@ export class ArkanoidGame extends BaseGame {
   private vy = -220;
   private bricks: Brick[] = [];
   private stuck = true;
+  private stage = 1;
+  private readonly maxStages = 5;
 
   protected reset(): void {
+    this.stage = 1;
+    this.startStage();
+  }
+
+  private startStage(): void {
     this.padX = 270;
-    this.padW = 100;
+    this.padW = Math.max(68, 104 - (this.stage - 1) * 8);
     this.stuck = true;
     this.resetBall();
     const rowColors = ['#ef5350', '#ffa726', '#ffee58', '#66bb6a', '#42a5f5'];
@@ -45,8 +52,9 @@ export class ArkanoidGame extends BaseGame {
     this.stuck = true;
     this.bx = this.padX + this.padW / 2;
     this.by = this.H - 42;
-    this.vx = 175 * (Math.random() < 0.5 ? 1 : -1);
-    this.vy = -230;
+    const boost = (this.stage - 1) * 22;
+    this.vx = (175 + boost) * (Math.random() < 0.5 ? 1 : -1);
+    this.vy = -(230 + boost);
   }
 
   protected update(dt: number): void {
@@ -103,7 +111,13 @@ export class ArkanoidGame extends BaseGame {
 
     if (this.bricks.every((b) => !b.alive)) {
       this.addScore(1000);
-      this.finish(true);
+      if (this.stage < this.maxStages) {
+        this.stage++;
+        this.sfx('clear');
+        this.startStage();
+      } else {
+        this.finish(true);
+      }
       return;
     }
 
@@ -139,6 +153,8 @@ export class ArkanoidGame extends BaseGame {
     ctx.beginPath();
     ctx.arc(this.bx, this.by, 6, 0, Math.PI * 2);
     ctx.fill();
+
+    this.text(ctx, `STAGE ${this.stage}/${this.maxStages}`, 12, 22, 12, '#ffe082');
 
     if (this.stuck) {
       this.text(ctx, 'PRESS JUMP / FIRE TO LAUNCH', this.W / 2, this.H / 2 + 40, 13, '#ffe082', 'center');

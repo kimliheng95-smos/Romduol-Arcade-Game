@@ -36,8 +36,15 @@ export class BombermanGame extends BaseGame {
   private enemies: Enemy[] = [];
   private door = { gx: 13, gy: 9 };
   private invuln = 0;
+  private stage = 1;
+  private readonly maxStages = 5;
 
   protected reset(): void {
+    this.stage = 1;
+    this.startStage();
+  }
+
+  private startStage(): void {
     this.grid = Array.from({ length: ROWS }, (_, r) =>
       Array.from({ length: COLS }, (_, c) => {
         if (r === 0 || c === 0 || r === ROWS - 1 || c === COLS - 1 || (r % 2 === 0 && c % 2 === 0)) {
@@ -63,8 +70,9 @@ export class BombermanGame extends BaseGame {
     this.invuln = 1.5;
 
     this.enemies = [];
-    for (let r = 3; r < ROWS - 1 && this.enemies.length < 5; r += 2) {
-      for (let c = 5; c < COLS - 1 && this.enemies.length < 5; c += 2) {
+    const enemyTarget = 3 + this.stage * 2;
+    for (let r = 3; r < ROWS - 1 && this.enemies.length < enemyTarget; r += 2) {
+      for (let c = 3; c < COLS - 1 && this.enemies.length < enemyTarget; c += 2) {
         if (this.grid[r][c] === ' ') {
           this.enemies.push({ x: c * T + 4, y: r * T + 4, dx: 1, dy: 0, dead: false });
         }
@@ -143,8 +151,9 @@ export class BombermanGame extends BaseGame {
     // Enemies
     for (const e of this.enemies) {
       if (e.dead) continue;
-      const nx = e.x + e.dx * 55 * dt;
-      const ny = e.y + e.dy * 55 * dt;
+      const eSpeed = 55 + (this.stage - 1) * 10;
+      const nx = e.x + e.dx * eSpeed * dt;
+      const ny = e.y + e.dy * eSpeed * dt;
       if (!this.blocked(nx, ny)) {
         e.x = nx;
         e.y = ny;
@@ -179,7 +188,13 @@ export class BombermanGame extends BaseGame {
 
     if (this.enemies.length === 0 && pgx === this.door.gx && pgy === this.door.gy && this.grid[pgy][pgx] === ' ') {
       this.addScore(500);
-      this.finish(true);
+      if (this.stage < this.maxStages) {
+        this.stage++;
+        this.sfx('clear');
+        this.startStage();
+      } else {
+        this.finish(true);
+      }
     }
   }
 
@@ -258,6 +273,7 @@ export class BombermanGame extends BaseGame {
       ctx.fillRect(OX + this.px + 8, OY + this.py - 2, 6, 4);
     }
 
-    this.text(ctx, `LEFT ${this.enemies.length}`, 12, 26, 12, '#fff');
+    this.text(ctx, `STG ${this.stage}/${this.maxStages}`, 12, 26, 12, '#ffe082');
+    this.text(ctx, `LEFT ${this.enemies.length}`, 12, 46, 12, '#fff');
   }
 }

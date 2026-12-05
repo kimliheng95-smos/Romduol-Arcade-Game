@@ -106,11 +106,12 @@ export class GalagaGame extends BaseGame {
 
     this.bugs = this.bugs.filter((b) => !b.dead);
     if (this.bugs.length === 0) {
-      if (this.wave >= 3) {
-        this.addScore(1000);
+      if (this.wave >= 8) {
+        this.addScore(1500);
         this.finish(true);
       } else {
         this.wave++;
+        this.sfx('clear');
         this.spawnWave();
       }
     }
@@ -162,6 +163,6 @@ export class GalagaGame extends BaseGame {
       ctx.fillRect(l.x - 1.5, l.y, 3, 10);
     }
 
-    this.text(ctx, `WAVE ${this.wave}/3`, 12, 22, 13, '#ffe082');
+    this.text(ctx, `WAVE ${this.wave}/8`, 12, 22, 13, '#ffe082');
   }
 }

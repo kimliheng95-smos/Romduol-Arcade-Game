@@ -65,15 +65,28 @@ export class MarioGame extends BaseGame {
   private dying = 0;
   private coyote = 0;
   private coins = 0;
+  private stage = 1;
+  private readonly maxStages = 4;
 
   protected reset(): void {
+    this.stage = 1;
+    this.big = false;
     this.coins = 0;
     this.respawn();
   }
 
-  private respawn(): void {
-    this.p = { x: 2 * TS, y: (GROUND - 1) * TS - 4, w: 18, h: 22, vx: 0, vy: 0, onGround: false };
-    this.big = false;
+  private respawn(keepBig = false): void {
+    const wasBig = keepBig && this.big;
+    this.p = {
+      x: 2 * TS,
+      y: (GROUND - 1) * TS - (wasBig ? 22 : 4),
+      w: 18,
+      h: wasBig ? 40 : 22,
+      vx: 0,
+      vy: 0,
+      onGround: false,
+    };
+    this.big = wasBig;
     this.cam = 0;
     this.invuln = 0;
     this.dying = 0;
@@ -327,7 +340,13 @@ export class MarioGame extends BaseGame {
 
     if (p.x + p.w > 164 * TS) {
       this.addScore(1000 + Math.max(0, Math.round((ROWS * TS - p.y) / 2)));
-      this.finish(true);
+      if (this.stage < this.maxStages) {
+        this.stage++;
+        this.sfx('clear');
+        this.respawn(true);
+      } else {
+        this.finish(true);
+      }
     }
   }
 
@@ -382,7 +401,7 @@ export class MarioGame extends BaseGame {
         if (gb.x < this.cam + this.W + 40) gb.active = true;
         else continue;
       }
-      gb.vx = gb.dir * 40;
+      gb.vx = gb.dir * (40 + (this.stage - 1) * 14);
       gb.vy = Math.min(gb.vy + 1800 * dt, 600);
       const r = this.moveBody(gb, dt);
       if (r.hitX) gb.dir = -gb.dir;
@@ -441,7 +460,8 @@ export class MarioGame extends BaseGame {
 
   // ---------- drawing ----------
   protected draw(ctx: CanvasRenderingContext2D): void {
-    ctx.fillStyle = '#5c94fc';
+    const skies = ['#5c94fc', '#0d1b3e', '#d96b43', '#160b24'];
+    ctx.fillStyle = skies[(this.stage - 1) % skies.length];
     ctx.fillRect(0, 0, this.W, this.H);
     const cam = Math.round(this.cam);
 
@@ -510,7 +530,7 @@ export class MarioGame extends BaseGame {
 
     this.drawMario(ctx, cam);
 
-    this.text(ctx, `COINS x${String(this.coins).padStart(2, '0')}`, 12, 22, 14, '#fff');
+    this.text(ctx, `COINS x${String(this.coins).padStart(2, '0')} · 1-${this.stage}`, 12, 22, 14, '#fff');
     this.text(ctx, this.big ? 'SUPER' : 'SMALL', this.W - 12, 22, 14, '#fff', 'right');
   }
 
