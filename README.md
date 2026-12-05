@@ -1,4 +1,4 @@
-# Khmer Game Arena
+# Romduol Arcade Game
 
 Play five childhood classics right in your browser — 100% offline-ready, no login or register required.
 (លេងល្បែងកុមារភាពទាំង ៥ នៅលើ browser របស់អ្នក ដោយមិនបាច់ login ឬ internet ក្រោយ load)

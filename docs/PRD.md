@@ -1,4 +1,4 @@
-# Khmer Game Arena — Product Requirements
+# Romduol Arcade Game — Product Requirements
 
 ## Vision
 An offline-ready browser arcade of childhood classics. Players open the site, pick any of the

@@ -21,25 +21,73 @@
   pointer-events: auto;
 }
 
+/* Romduol Horizontal Navbar Lockup */
 .logo {
   position: absolute;
-  left: calc(58 * var(--u));
-  top: calc(26 * var(--u));
-  width: calc(170 * var(--u));
-  height: calc(82 * var(--u));
+  left: calc(50 * var(--u));
+  top: calc(28 * var(--u));
+  display: inline-flex;
+  align-items: center;
+  gap: calc(12 * var(--u));
+}
+
+.logo-emblem {
+  width: max(36px, calc(58 * var(--u)));
+  height: max(36px, calc(58 * var(--u)));
+  display: block;
+  flex-shrink: 0;
+}
+
+.logo-text {
+  display: flex;
+  flex-direction: column;
+  line-height: 1;
+}
+
+.logo-title {
+  font-weight: 900;
+  font-size: max(16px, calc(26 * var(--u)));
+  letter-spacing: 0.06em;
+  color: #facc15;
+  text-shadow: 2px 2px 0 #f43f5e;
+}
+
+.logo-sub-row {
+  display: flex;
+  align-items: center;
+  gap: calc(6 * var(--u));
+  margin-top: calc(4 * var(--u));
+}
+
+.logo-sub {
+  background: #22d3ee;
+  color: #0f172a;
+  font-weight: 800;
+  font-size: max(8px, calc(9.5 * var(--u)));
+  letter-spacing: 0.16em;
+  padding: calc(2.5 * var(--u)) calc(8 * var(--u));
+  clip-path: polygon(4px 0, calc(100% - 4px) 0, 100% 4px, 100% calc(100% - 4px), calc(100% - 4px) 100%, 4px 100%, 0 calc(100% - 4px), 0 4px);
+}
+
+.logo-dots {
+  display: inline-flex;
+  gap: calc(4 * var(--u));
+}
+
+.logo-dots i {
+  width: max(4px, calc(5 * var(--u)));
+  height: max(4px, calc(5 * var(--u)));
   display: block;
 }
 
-.logo svg {
-  width: 100%;
-  height: 100%;
-  overflow: visible;
+.logo-dots .d1 {
+  background: #f43f5e;
 }
-
-.logo-word {
-  font-family: 'Kaushan Script', cursive;
-  font-size: 38px;
-  fill: #ffffff;
+.logo-dots .d2 {
+  background: #facc15;
+}
+.logo-dots .d3 {
+  background: #22d3ee;
 }
 
 .links {
@@ -151,11 +199,9 @@
   }
 
   .logo {
-    position: absolute;
     left: calc(18 * var(--m));
-    top: calc(12 * var(--m));
-    width: calc(118 * var(--m));
-    height: calc(58 * var(--m));
+    top: calc(16 * var(--m));
+    gap: calc(8 * var(--m));
   }
 
   .icons {
