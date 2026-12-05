@@ -1,4 +1,4 @@
-import type { BaseGame, GameHost } from './base-game';
+import type { Action, BaseGame, GameHost } from './base-game';
 
 export type GameId = 'mario' | 'contra' | 'tank' | 'pacman' | 'snake';
 
@@ -17,6 +17,8 @@ export interface GameInfo {
   /** Labels of the on-screen touch buttons (mobile). Null hides the button. */
   touchA: string | null;
   touchB: string | null;
+  /** Per-game labels shown in the key customizer (Khmer + English). */
+  actionLabels: Partial<Record<Action, string>>;
   create: (canvas: HTMLCanvasElement, host: GameHost) => Promise<BaseGame>;
 }
 
@@ -40,6 +42,14 @@ export const GAMES: GameInfo[] = [
     ],
     touchA: 'JUMP',
     touchB: 'RUN',
+    actionLabels: {
+      left: 'ដើរឆ្វេង · Walk Left',
+      right: 'ដើរស្តាំ · Walk Right',
+      up: 'លោត (បន្ថែម) · Jump',
+      down: 'ចុះ · Down',
+      a: 'លោត · Jump',
+      b: 'រត់លឿន · Run',
+    },
     create: async (canvas, host) => new (await import('./mario-game')).MarioGame(canvas, host),
   },
   {
@@ -61,6 +71,14 @@ export const GAMES: GameInfo[] = [
     ],
     touchA: 'JUMP',
     touchB: 'FIRE',
+    actionLabels: {
+      left: 'រត់ឆ្វេង · Run Left',
+      right: 'រត់ស្តាំ · Run Right',
+      up: 'តម្រង់ឡើង · Aim Up',
+      down: 'ក្រាប / ចុះ · Prone / Drop',
+      a: 'លោត · Jump',
+      b: 'បាញ់ · Fire',
+    },
     create: async (canvas, host) => new (await import('./contra-game')).ContraGame(canvas, host),
   },
   {
@@ -81,6 +99,13 @@ export const GAMES: GameInfo[] = [
     ],
     touchA: 'FIRE',
     touchB: null,
+    actionLabels: {
+      left: 'បើកឆ្វេង · Drive Left',
+      right: 'បើកស្តាំ · Drive Right',
+      up: 'បើកឡើង · Drive Up',
+      down: 'បើកចុះ · Drive Down',
+      a: 'បាញ់ · Fire',
+    },
     create: async (canvas, host) => new (await import('./tank-game')).TankGame(canvas, host),
   },
   {
@@ -98,6 +123,12 @@ export const GAMES: GameInfo[] = [
     controls: [{ keys: '← ↑ ↓ → / WASD', action: 'Steer' }],
     touchA: null,
     touchB: null,
+    actionLabels: {
+      left: 'ទៅឆ្វេង · Move Left',
+      right: 'ទៅស្តាំ · Move Right',
+      up: 'ទៅលើ · Move Up',
+      down: 'ទៅក្រោម · Move Down',
+    },
     create: async (canvas, host) => new (await import('./pacman-game')).PacmanGame(canvas, host),
   },
   {
@@ -115,6 +146,12 @@ export const GAMES: GameInfo[] = [
     controls: [{ keys: '← ↑ ↓ → / WASD', action: 'Turn' }],
     touchA: null,
     touchB: null,
+    actionLabels: {
+      left: 'បត់ឆ្វេង · Turn Left',
+      right: 'បត់ស្តាំ · Turn Right',
+      up: 'បត់ឡើង · Turn Up',
+      down: 'បត់ចុះ · Turn Down',
+    },
     create: async (canvas, host) => new (await import('./snake-game')).SnakeGame(canvas, host),
   },
 ];

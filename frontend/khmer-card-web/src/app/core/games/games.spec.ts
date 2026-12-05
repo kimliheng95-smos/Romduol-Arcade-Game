@@ -5,6 +5,12 @@ import { PACMAN_MAP, PacmanGame } from './pacman-game';
 import { SnakeGame } from './snake-game';
 import { TankGame } from './tank-game';
 import { GAMES } from './game-registry';
+import {
+  DEFAULT_KEY_BINDINGS,
+  formatKeyCode,
+  rebindKey,
+  resolveKeyAction,
+} from './key-bindings';
 
 /** A canvas 2D context that accepts every drawing call (headless smoke tests). */
 function fakeCanvas(): HTMLCanvasElement {
@@ -130,5 +136,23 @@ describe('retro games', () => {
     for (let i = 0; i < 60 * 10 && g.state === 'playing'; i++) g.update(1 / 60);
     expect(g.state).toBe('over');
     expect(h.states).toContain('over');
+  });
+
+  it('custom key bindings rebind, swap conflicts, and resolve actions', () => {
+    const rebound = rebindKey(DEFAULT_KEY_BINDINGS, 'a', 'KeyJ');
+    expect(rebound.a).toBe('KeyJ');
+    expect(resolveKeyAction('KeyJ', rebound)).toBe('a');
+
+    // Binding 'a' to KeyW (secondary up) takes priority for 'a'
+    const swapW = rebindKey(DEFAULT_KEY_BINDINGS, 'a', 'KeyW');
+    expect(resolveKeyAction('KeyW', swapW)).toBe('a');
+
+    // Binding 'left' to 'ArrowRight' swaps them cleanly
+    const swapped = rebindKey(DEFAULT_KEY_BINDINGS, 'left', 'ArrowRight');
+    expect(swapped.left).toBe('ArrowRight');
+    expect(swapped.right).toBe('ArrowLeft');
+
+    expect(formatKeyCode('ArrowLeft')).toBe('←');
+    expect(formatKeyCode('KeyW')).toBe('W');
   });
 });

@@ -18,12 +18,13 @@
         }
       </nav>
 
-      <a
-        routerLink="/lobby"
-        class="liquid-glass rounded-full px-4 py-2 text-sm font-medium text-white transition-colors hover:bg-white/5"
+      <button
+        type="button"
+        (click)="exitGame()"
+        class="liquid-glass cursor-pointer rounded-full px-4 py-2 text-sm font-medium text-white transition-colors hover:bg-white/5"
       >
         ← All Games
-      </a>
+      </button>
     </header>
 
     <main class="mx-auto max-w-5xl px-3 sm:px-8">
@@ -60,20 +61,34 @@
           </div>
         </div>
 
-        <div class="flex items-center gap-2">
+        <div class="flex flex-wrap items-center gap-2">
+          <button
+            type="button"
+            (click)="openControls()"
+            class="liquid-glass cursor-pointer rounded-full px-3.5 py-2 text-xs font-medium hover:bg-white/10"
+          >
+            ⌨ Controls
+          </button>
           <button
             type="button"
             (click)="togglePause()"
-            class="liquid-glass cursor-pointer rounded-full px-4 py-2 text-xs font-medium hover:bg-white/10"
+            class="liquid-glass cursor-pointer rounded-full px-3.5 py-2 text-xs font-medium hover:bg-white/10"
           >
             {{ paused() ? '▶ Resume' : '⏸ Pause' }}
           </button>
           <button
             type="button"
             (click)="restart()"
-            class="liquid-glass cursor-pointer rounded-full px-4 py-2 text-xs font-medium hover:bg-white/10"
+            class="liquid-glass cursor-pointer rounded-full px-3.5 py-2 text-xs font-medium hover:bg-white/10"
           >
             ⟳ Restart
+          </button>
+          <button
+            type="button"
+            (click)="exitGame()"
+            class="cursor-pointer rounded-full border border-rose-400/35 bg-rose-500/15 px-3.5 py-2 text-xs font-medium text-rose-200 transition-colors hover:bg-rose-500/25"
+          >
+            ✕ Exit
           </button>
         </div>
       </section>
@@ -96,7 +111,7 @@
           </div>
         }
 
-        @if (showHelp() && !loading() && state() === 'playing') {
+        @if (showHelp() && !loading() && state() === 'playing' && !paused() && !showControls()) {
           <div class="absolute inset-0 flex items-center justify-center bg-black/65 p-4">
             <div class="liquid-glass-surface max-w-md rounded-2xl p-5 text-center">
               <p class="text-3xl" aria-hidden="true">{{ g.icon }}</p>
@@ -104,29 +119,96 @@
               <p class="mt-1 text-sm text-white/65">{{ g.tagline }}</p>
               <p class="mt-1 text-sm text-white/65">{{ g.taglineKm }}</p>
               <ul class="mt-3 space-y-1 text-left text-xs text-white/80">
-                @for (c of g.controls; track c.keys) {
+                <li class="flex justify-between gap-3">
+                  <span class="rounded bg-white/10 px-2 py-0.5 font-mono">
+                    {{ keyLabel('left') }} {{ keyLabel('up') }} {{ keyLabel('down') }} {{ keyLabel('right') }}
+                  </span>
+                  <span>Move</span>
+                </li>
+                @if (g.touchA) {
                   <li class="flex justify-between gap-3">
-                    <span class="rounded bg-white/10 px-2 py-0.5 font-mono">{{ c.keys }}</span>
-                    <span class="text-right">{{ c.action }}</span>
+                    <span class="rounded bg-white/10 px-2 py-0.5 font-mono">{{ keyLabel('a') }}</span>
+                    <span>{{ g.touchA }}</span>
+                  </li>
+                }
+                @if (g.touchB) {
+                  <li class="flex justify-between gap-3">
+                    <span class="rounded bg-white/10 px-2 py-0.5 font-mono">{{ keyLabel('b') }}</span>
+                    <span>{{ g.touchB }}</span>
                   </li>
                 }
                 <li class="flex justify-between gap-3">
-                  <span class="rounded bg-white/10 px-2 py-0.5 font-mono">P</span>
+                  <span class="rounded bg-white/10 px-2 py-0.5 font-mono">P / Esc</span>
                   <span>Pause</span>
                 </li>
               </ul>
-              <button
-                type="button"
-                (click)="showHelp.set(false)"
-                class="glass-cta-white mt-4 w-full cursor-pointer py-2.5 text-sm"
-              >
-                Start Playing
-              </button>
+              <div class="mt-4 flex gap-2">
+                <button
+                  type="button"
+                  (click)="showHelp.set(false)"
+                  class="glass-cta-white flex-1 cursor-pointer py-2.5 text-sm"
+                >
+                  Start Playing
+                </button>
+                <button
+                  type="button"
+                  (click)="openControls()"
+                  class="liquid-glass cursor-pointer rounded-full px-4 py-2.5 text-xs font-medium hover:bg-white/10"
+                >
+                  ⌨ Keys
+                </button>
+                <button
+                  type="button"
+                  (click)="exitGame()"
+                  class="liquid-glass cursor-pointer rounded-full px-4 py-2.5 text-xs font-medium text-rose-200 hover:bg-rose-500/20"
+                >
+                  Exit
+                </button>
+              </div>
             </div>
           </div>
         }
 
-        @if (state() !== 'playing') {
+        @if (paused() && state() === 'playing' && !showControls()) {
+          <div class="absolute inset-0 flex items-center justify-center bg-black/70 p-4">
+            <div class="liquid-glass-surface w-full max-w-xs rounded-2xl p-6 text-center">
+              <h2 class="text-2xl font-medium">Paused</h2>
+              <p class="mt-1 text-xs text-white/60">ផ្អាកហ្គេម · {{ g.title }}</p>
+              <div class="mt-5 flex flex-col gap-2">
+                <button
+                  type="button"
+                  (click)="togglePause()"
+                  class="glass-cta-white w-full cursor-pointer py-2.5 text-sm"
+                >
+                  ▶ Resume Game
+                </button>
+                <button
+                  type="button"
+                  (click)="openControls()"
+                  class="liquid-glass w-full cursor-pointer rounded-full py-2.5 text-sm font-medium hover:bg-white/10"
+                >
+                  ⌨ Customize Keys
+                </button>
+                <button
+                  type="button"
+                  (click)="restart()"
+                  class="liquid-glass w-full cursor-pointer rounded-full py-2.5 text-sm font-medium hover:bg-white/10"
+                >
+                  ⟳ Restart
+                </button>
+                <button
+                  type="button"
+                  (click)="exitGame()"
+                  class="w-full cursor-pointer rounded-full border border-rose-400/35 bg-rose-500/15 py-2.5 text-sm font-medium text-rose-200 hover:bg-rose-500/25"
+                >
+                  ✕ Exit Game
+                </button>
+              </div>
+            </div>
+          </div>
+        }
+
+        @if (state() !== 'playing' && !showControls()) {
           <div class="absolute inset-0 flex items-center justify-center bg-black/70 p-4">
             <div class="liquid-glass-surface max-w-sm rounded-2xl p-6 text-center">
               <p class="text-4xl" aria-hidden="true">{{ state() === 'won' ? '🏆' : '💥' }}</p>
@@ -148,12 +230,13 @@
                 >
                   Play Again
                 </button>
-                <a
-                  routerLink="/lobby"
-                  class="liquid-glass flex-1 rounded-full py-2.5 text-sm font-medium hover:bg-white/10"
+                <button
+                  type="button"
+                  (click)="exitGame()"
+                  class="liquid-glass flex-1 cursor-pointer rounded-full py-2.5 text-sm font-medium hover:bg-white/10"
                 >
-                  Other Games
-                </a>
+                  Exit Game
+                </button>
               </div>
             </div>
           </div>
@@ -243,19 +326,117 @@
         </div>
       </section>
 
-      <!-- How to play -->
+      <!-- How to play & inline key customizer -->
       <section class="lg-enter lg-d3 liquid-glass-surface mt-6 rounded-2xl p-5">
-        <span class="text-xs font-medium uppercase tracking-wider text-white/50">How to play</span>
-        <p class="mt-1 text-sm leading-relaxed text-white/75">{{ g.howTo }}</p>
-        <ul class="mt-3 grid gap-1.5 text-xs text-white/75 sm:grid-cols-2">
-          @for (c of g.controls; track c.keys) {
-            <li class="flex items-center gap-2">
-              <span class="rounded bg-white/10 px-2 py-0.5 font-mono">{{ c.keys }}</span>
-              <span>{{ c.action }}</span>
-            </li>
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <span class="text-xs font-medium uppercase tracking-wider text-white/50">
+              How to play &amp; Controls
+            </span>
+            <p class="mt-0.5 text-xs text-white/65">
+              ចុចលើប៊ូតុង key ខាងក្រោម ដើម្បីកំណត់ key ដើរ / លោត / បាញ់ ដោយខ្លួនឯង (Click any key to change)
+            </p>
+          </div>
+          <button
+            type="button"
+            (click)="resetControls()"
+            class="liquid-glass cursor-pointer rounded-full px-3.5 py-1.5 text-xs font-medium hover:bg-white/10"
+          >
+            ⟳ Reset Keys
+          </button>
+        </div>
+
+        <p class="mt-3 text-sm leading-relaxed text-white/75">{{ g.howTo }}</p>
+
+        <div class="mt-4 grid gap-2 sm:grid-cols-2 lg:grid-cols-3">
+          @for (item of visibleActions(); track item.action) {
+            <div class="flex items-center justify-between gap-3 rounded-2xl bg-white/5 px-3.5 py-2.5">
+              <span class="text-xs sm:text-sm text-white/85">{{ item.label }}</span>
+              <button
+                type="button"
+                (click)="startListening(item.action)"
+                class="min-w-24 cursor-pointer rounded-xl px-3 py-1.5 font-mono text-xs font-semibold transition-colors"
+                [class]="
+                  listeningAction() === item.action
+                    ? 'bg-amber-400 text-black animate-pulse'
+                    : 'liquid-glass text-white hover:bg-white/15'
+                "
+              >
+                {{ listeningAction() === item.action ? 'Press key…' : keyLabel(item.action) }}
+              </button>
+            </div>
           }
-        </ul>
+        </div>
       </section>
     </main>
+
+    <!-- Customize Controls Modal -->
+    @if (showControls()) {
+      <div
+        class="fixed inset-0 z-50 flex items-center justify-center bg-black/65 p-4 backdrop-blur-sm"
+        (click)="closeControls()"
+      >
+        <div
+          class="lg-modal-in liquid-glass-surface w-full max-w-md rounded-3xl p-6"
+          (click)="$event.stopPropagation()"
+        >
+          <div class="mb-4 flex items-center justify-between">
+            <div>
+              <h2 class="text-xl font-medium">Customize Controls</h2>
+              <p class="text-xs text-white/60">ចុចលើប៊ូតុង key រួចចុច key ថ្មីលើ keyboard</p>
+            </div>
+            <button
+              type="button"
+              (click)="closeControls()"
+              aria-label="Close controls"
+              class="liquid-glass flex h-8 w-8 cursor-pointer items-center justify-center rounded-full text-sm hover:bg-white/10"
+            >
+              ✕
+            </button>
+          </div>
+
+          <div class="space-y-2.5">
+            @for (item of visibleActions(); track item.action) {
+              <div class="flex items-center justify-between rounded-2xl bg-white/5 px-4 py-2.5">
+                <span class="text-sm text-white/85">{{ item.label }}</span>
+                <button
+                  type="button"
+                  (click)="startListening(item.action)"
+                  class="min-w-28 cursor-pointer rounded-xl px-3 py-1.5 font-mono text-xs font-semibold transition-colors"
+                  [class]="
+                    listeningAction() === item.action
+                      ? 'bg-amber-400 text-black animate-pulse'
+                      : 'liquid-glass text-white hover:bg-white/15'
+                  "
+                >
+                  {{ listeningAction() === item.action ? 'Press a key…' : keyLabel(item.action) }}
+                </button>
+              </div>
+            }
+          </div>
+
+          <p class="mt-3 text-center text-[11px] text-white/50">
+            P / Esc = Pause · Esc cancels key capture · Saved automatically
+          </p>
+
+          <div class="mt-5 flex gap-2.5">
+            <button
+              type="button"
+              (click)="resetControls()"
+              class="liquid-glass flex-1 cursor-pointer rounded-full py-2.5 text-sm font-medium hover:bg-white/10"
+            >
+              Reset Defaults
+            </button>
+            <button
+              type="button"
+              (click)="closeControls()"
+              class="glass-cta-white flex-1 cursor-pointer py-2.5 text-sm"
+            >
+              Done
+            </button>
+          </div>
+        </div>
+      </div>
+    }
   </div>
 }
