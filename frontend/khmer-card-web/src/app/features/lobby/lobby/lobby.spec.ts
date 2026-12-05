@@ -17,10 +17,10 @@ describe('Lobby', () => {
     await fixture.whenStable();
   });
 
-  it('should create and show all five games', () => {
+  it('should create and show all ten games', () => {
     expect(component).toBeTruthy();
-    expect(component.games.length).toBe(5);
+    expect(component.games.length).toBe(10);
     const cards = (fixture.nativeElement as HTMLElement).querySelectorAll('section[aria-label="Games"] a');
-    expect(cards.length).toBe(5);
+    expect(cards.length).toBe(10);
   });
 });

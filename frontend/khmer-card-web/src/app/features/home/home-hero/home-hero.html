@@ -28,7 +28,7 @@
 
   <!-- 3. Nav -->
   <nav class="links" aria-label="Main">
-    @for (s of slides; track s.id; let i = $index) {
+    @for (s of slides.slice(0, 5); track s.id; let i = $index) {
       <button
         type="button"
         (click)="jumpTo(i)"
@@ -37,7 +37,7 @@
         {{ s.navLabel }}
       </button>
     }
-    <a routerLink="/lobby">All Games</a>
+    <a routerLink="/lobby">All {{ slides.length }} Games</a>
   </nav>
 
   <!-- 4. Icons -->

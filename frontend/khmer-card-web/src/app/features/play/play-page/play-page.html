@@ -6,7 +6,7 @@
       <app-brand-logo linkTo="/" ariaLabel="Khmer Game Arena home" />
 
       <nav class="hidden flex-wrap items-center gap-4 text-sm font-medium md:flex" aria-label="Games">
-        @for (other of otherGames; track other.id) {
+        @for (other of otherGames.slice(0, 5); track other.id) {
           <a
             [routerLink]="['/play', other.id]"
             class="transition-opacity"
@@ -26,7 +26,7 @@
         (click)="exitGame()"
         class="pastel-btn cursor-pointer rounded-full px-4 py-2 text-xs font-semibold sm:text-sm"
       >
-        ← All Games
+        ← All {{ otherGames.length }} Games
       </button>
     </header>
 

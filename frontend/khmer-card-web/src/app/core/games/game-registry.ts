@@ -1,6 +1,16 @@
 import type { Action, BaseGame, GameHost } from './base-game';
 
-export type GameId = 'mario' | 'contra' | 'tank' | 'pacman' | 'snake';
+export type GameId =
+  | 'mario'
+  | 'contra'
+  | 'tank'
+  | 'pacman'
+  | 'snake'
+  | 'tetris'
+  | 'bomberman'
+  | 'galaga'
+  | 'arkanoid'
+  | 'flappy';
 
 export interface GameInfo {
   id: GameId;
@@ -153,6 +163,132 @@ export const GAMES: GameInfo[] = [
       down: 'បត់ចុះ · Turn Down',
     },
     create: async (canvas, host) => new (await import('./snake-game')).SnakeGame(canvas, host),
+  },
+  {
+    id: 'tetris',
+    title: 'Tetris',
+    titleKm: 'តេទ្រីស',
+    icon: '🧱',
+    color: '#6A7FDB',
+    accent: '#E6EAFF',
+    genre: 'Puzzle',
+    tagline: 'Rotate falling blocks and clear lines before the stack tops out.',
+    taglineKm: 'បង្វិលដុំឥដ្ឋធ្លាក់ចុះ ដើម្បីបំពេញជួរឲ្យបាត់',
+    howTo:
+      'Move blocks left/right, rotate with Up/B, hold Down to soft-drop, or press A/Space to hard-drop instantly.',
+    controls: [
+      { keys: '← →', action: 'Move' },
+      { keys: '↑ / X', action: 'Rotate' },
+      { keys: 'Space', action: 'Hard Drop' },
+    ],
+    touchA: 'DROP',
+    touchB: 'ROTATE',
+    actionLabels: {
+      left: 'រំកិលឆ្វេង · Move Left',
+      right: 'រំកិលស្តាំ · Move Right',
+      up: 'បង្វិល · Rotate',
+      down: 'ទម្លាក់លឿន · Soft Drop',
+      a: 'ទម្លាក់ភ្លាម · Hard Drop',
+      b: 'បង្វិល · Rotate',
+    },
+    create: async (canvas, host) => new (await import('./tetris-game')).TetrisGame(canvas, host),
+  },
+  {
+    id: 'bomberman',
+    title: 'Bomberman',
+    titleKm: 'បំផ្ទុះគ្រាប់បែក',
+    icon: '💣',
+    color: '#D47A6A',
+    accent: '#FFEAE6',
+    genre: 'Maze Action',
+    tagline: 'Plant bombs, blast brick walls and clear every monster.',
+    taglineKm: 'ដាក់គ្រាប់បែក បំផ្ទុះជញ្ជាំង និងកម្ចាត់សត្វចម្លែក',
+    howTo:
+      'Drop bombs to break brown bricks and defeat all 5 monsters, then step onto the hidden exit door.',
+    controls: [
+      { keys: '← ↑ ↓ →', action: 'Move' },
+      { keys: 'Space / X', action: 'Drop Bomb' },
+    ],
+    touchA: 'BOMB',
+    touchB: null,
+    actionLabels: {
+      left: 'ដើរឆ្វេង · Walk Left',
+      right: 'ដើរស្តាំ · Walk Right',
+      up: 'ដើរឡើង · Walk Up',
+      down: 'ដើរចុះ · Walk Down',
+      a: 'ដាក់គ្រាប់បែក · Bomb',
+    },
+    create: async (canvas, host) => new (await import('./bomberman-game')).BombermanGame(canvas, host),
+  },
+  {
+    id: 'galaga',
+    title: 'Galaga',
+    titleKm: 'បាញ់យន្តហោះអវកាស',
+    icon: '🚀',
+    color: '#7B68EE',
+    accent: '#EDE9FF',
+    genre: 'Space Shooter',
+    tagline: 'Blast diving alien waves across 3 retro space stages.',
+    taglineKm: 'បាញ់កម្ចាត់ហ្វូងយន្តហោះអវកាសសត្រូវទាំង ៣ ជុំ',
+    howTo:
+      'Move left and right to dodge diving alien bugs and enemy lasers while clearing all 3 waves.',
+    controls: [
+      { keys: '← →', action: 'Move Ship' },
+      { keys: 'Space / X', action: 'Fire Laser' },
+    ],
+    touchA: 'FIRE',
+    touchB: null,
+    actionLabels: {
+      left: 'ហោះឆ្វេង · Move Left',
+      right: 'ហោះស្តាំ · Move Right',
+      a: 'បាញ់ឡាស៊ែរ · Fire',
+    },
+    create: async (canvas, host) => new (await import('./galaga-game')).GalagaGame(canvas, host),
+  },
+  {
+    id: 'arkanoid',
+    title: 'Brick Breaker',
+    titleKm: 'វាយបំបែកឥដ្ឋ',
+    icon: '🏓',
+    color: '#D9825B',
+    accent: '#FFF0E6',
+    genre: 'Arcade',
+    tagline: 'Bounce the energy ball and shatter every colored brick.',
+    taglineKm: 'ទប់បាល់លោត ដើម្បីវាយបំបែកដុំឥដ្ឋពណ៌ទាំងអស់',
+    howTo:
+      'Press Jump/Fire to launch the ball, then slide the paddle to keep it bouncing until every brick is gone.',
+    controls: [
+      { keys: '← →', action: 'Move Paddle' },
+      { keys: 'Space / X', action: 'Launch Ball' },
+    ],
+    touchA: 'LAUNCH',
+    touchB: null,
+    actionLabels: {
+      left: 'រំកិលឆ្វេង · Paddle Left',
+      right: 'រំកិលស្តាំ · Paddle Right',
+      a: 'បញ្ចេញបាល់ · Launch',
+    },
+    create: async (canvas, host) => new (await import('./arkanoid-game')).ArkanoidGame(canvas, host),
+  },
+  {
+    id: 'flappy',
+    title: 'Flappy Bird',
+    titleKm: 'បក្សីហោះ',
+    icon: '🐤',
+    color: '#57A773',
+    accent: '#E6FFE9',
+    genre: 'Endless',
+    tagline: 'Tap to flap through green pipes and chase a new high score.',
+    taglineKm: 'ចុចលោតហោះកាត់បំពង់បៃតង កុំឲ្យប៉ះដី ឬបំពង់',
+    howTo: 'Press Jump or Up to flap your wings and fly cleanly through the gaps between pipes.',
+    controls: [{ keys: 'Space / ↑', action: 'Flap Wings' }],
+    touchA: 'FLAP',
+    touchB: null,
+    actionLabels: {
+      up: 'ហោះឡើង · Flap',
+      a: 'ហោះឡើង · Flap',
+    },
+    create: async (canvas, host) => new (await import('./flappy-game')).FlappyGame(canvas, host),
   },
 ];
 

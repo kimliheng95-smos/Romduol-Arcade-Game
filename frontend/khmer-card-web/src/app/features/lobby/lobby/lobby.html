@@ -4,9 +4,9 @@
   >
     <app-brand-logo linkTo="/" ariaLabel="Khmer Game Arena home" />
 
-    <nav class="hidden items-center gap-6 text-sm font-medium lg:flex" aria-label="Games">
+    <nav class="hidden flex-wrap items-center gap-4 text-sm font-medium lg:flex" aria-label="Games">
       <a routerLink="/" class="text-white/80 transition-opacity hover:text-white">Home</a>
-      @for (g of games; track g.id) {
+      @for (g of games.slice(0, 5); track g.id) {
         <a [routerLink]="['/play', g.id]" class="text-white/80 transition-opacity hover:text-white">
           {{ g.title }}
         </a>
@@ -27,7 +27,7 @@
       <div>
         <div class="pastel-pill mb-3 inline-flex items-center gap-2 rounded-full px-3.5 py-1 text-xs font-medium text-white">
           <span class="h-1.5 w-1.5 rounded-full bg-white"></span>
-          <span>5 childhood classics · Offline Ready</span>
+          <span>{{ games.length }} childhood classics · Offline Ready</span>
         </div>
         <h1 class="text-4xl font-semibold tracking-tight text-white sm:text-5xl">
           Childhood Arcade

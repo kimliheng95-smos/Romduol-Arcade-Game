@@ -1,9 +1,14 @@
+import { ArkanoidGame } from './arkanoid-game';
 import { BaseGame, GameHost, Action } from './base-game';
+import { BombermanGame } from './bomberman-game';
 import { ContraGame } from './contra-game';
+import { FlappyGame } from './flappy-game';
+import { GalagaGame } from './galaga-game';
 import { MarioGame } from './mario-game';
 import { PACMAN_MAP, PacmanGame } from './pacman-game';
 import { SnakeGame } from './snake-game';
 import { TankGame } from './tank-game';
+import { TetrisGame } from './tetris-game';
 import { GAMES } from './game-registry';
 import {
   DEFAULT_KEY_BINDINGS,
@@ -82,10 +87,26 @@ describe('retro games', () => {
     ['tank', (c, h) => new TankGame(c, h)],
     ['pacman', (c, h) => new PacmanGame(c, h)],
     ['snake', (c, h) => new SnakeGame(c, h)],
+    ['tetris', (c, h) => new TetrisGame(c, h)],
+    ['bomberman', (c, h) => new BombermanGame(c, h)],
+    ['galaga', (c, h) => new GalagaGame(c, h)],
+    ['arkanoid', (c, h) => new ArkanoidGame(c, h)],
+    ['flappy', (c, h) => new FlappyGame(c, h)],
   ];
 
-  it('registers exactly the five games', () => {
-    expect(GAMES.map((g) => g.id).sort()).toEqual(['contra', 'mario', 'pacman', 'snake', 'tank']);
+  it('registers all ten games', () => {
+    expect(GAMES.map((g) => g.id).sort()).toEqual([
+      'arkanoid',
+      'bomberman',
+      'contra',
+      'flappy',
+      'galaga',
+      'mario',
+      'pacman',
+      'snake',
+      'tank',
+      'tetris',
+    ]);
   });
 
   for (const [name, make] of factories) {
