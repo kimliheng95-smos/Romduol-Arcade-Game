@@ -5,7 +5,7 @@
   --ink: #ffffff;
   --u: min(calc(100vw / 1440), calc(100svh / 900));
   --f: var(--u);
-  font-family: 'Manrope', system-ui, sans-serif;
+  font-family: 'Manrope', 'Kantumruy Pro', system-ui, sans-serif;
   color: var(--ink);
   -webkit-font-smoothing: antialiased;
 }
