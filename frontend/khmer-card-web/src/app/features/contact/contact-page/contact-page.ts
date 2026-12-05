@@ -19,7 +19,6 @@ export class ContactPage {
     location: 'Phnom Penh, Cambodia',
     photoUrl: 'creator.jpg',
     githubUrl: 'https://github.com/kimliheng95-smos',
-    repoUrl: 'https://github.com/kimliheng95-smos/Romduol-Arcade-Game',
     bio: 'និស្សិតនៅវិទ្យាស្ថាន SETEC ដែលចូលចិត្តការបង្កើតវេបសាយ និងហ្គេមកុមារភាពបុរាណ។ Romduol Arcade Game ត្រូវបានបង្កើតឡើងដើម្បីរំលឹកអនុស្សាវរីយ៍ល្បែងកុមារភាពទាំង ១០ ឲ្យលេងបានងាយស្រួលលើ Browser ដោយមិនបាច់ Login។',
     bioEn:
       'Student at SETEC Institute passionate about web engineering and classic retro games. Built Romduol Arcade Game so anyone can enjoy 10 childhood classics right in the browser, offline-ready.',
