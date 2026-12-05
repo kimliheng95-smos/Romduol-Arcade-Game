@@ -34,7 +34,11 @@ jobs:
 
       - run: npm ci
       - run: npx ng build --base-href /Khmer-Game-Arena/
-      - run: cp dist/khmer-card-web/browser/index.html dist/khmer-card-web/browser/404.html
+      - run: |
+          if [ -f dist/khmer-card-web/browser/index.csr.html ] && [ ! -f dist/khmer-card-web/browser/index.html ]; then
+            cp dist/khmer-card-web/browser/index.csr.html dist/khmer-card-web/browser/index.html
+          fi
+          cp dist/khmer-card-web/browser/index.html dist/khmer-card-web/browser/404.html
 
       - uses: actions/upload-pages-artifact@v3
         with:
