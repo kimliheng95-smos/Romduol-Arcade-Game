@@ -17,7 +17,7 @@ export class ContactPage {
     school: 'SETEC Institute (វិទ្យាស្ថាន ស៊ីតិក)',
     major: 'Management Information Systems (MIS)',
     location: 'Phnom Penh, Cambodia',
-    photoUrl: 'https://github.com/kimliheng95-smos.png',
+    photoUrl: 'creator.jpg',
     githubUrl: 'https://github.com/kimliheng95-smos',
     repoUrl: 'https://github.com/kimliheng95-smos/Khmer-Game-Arena',
     bio: 'និស្សិតនៅវិទ្យាស្ថាន SETEC ដែលចូលចិត្តការបង្កើតវេបសាយ និងហ្គេមកុមារភាពបុរាណ។ Khmer Game Arena ត្រូវបានបង្កើតឡើងដើម្បីរំលឹកអនុស្សាវរីយ៍ល្បែងកុមារភាពទាំង ១០ ឲ្យលេងបានងាយស្រួលលើ Browser ដោយមិនបាច់ Login។',
