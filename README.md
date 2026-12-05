@@ -27,5 +27,5 @@ npx ng serve --host 0.0.0.0      # Same Wi-Fi / LAN devices
 ```powershell
 cd frontend\khmer-card-web
 npx ng test --watch=false
-npx ng build --base-href /Khmer-Game-Arena/
+npx ng build --base-href /Romduol-Arcade-Game/
 ```

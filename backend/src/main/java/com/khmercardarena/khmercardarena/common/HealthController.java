@@ -9,6 +9,6 @@ public class HealthController {
 
     @GetMapping("/api/health")
     public String health() {
-        return "Khmer Game Arena API is running!";
+        return "Romduol Arcade Game API is running!";
     }
 }

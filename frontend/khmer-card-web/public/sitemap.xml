@@ -1,55 +1,55 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
-    <loc>https://kimliheng95-smos.github.io/Khmer-Game-Arena/</loc>
+    <loc>https://kimliheng95-smos.github.io/Romduol-Arcade-Game/</loc>
     <priority>1.0</priority>
   </url>
   <url>
-    <loc>https://kimliheng95-smos.github.io/Khmer-Game-Arena/lobby</loc>
+    <loc>https://kimliheng95-smos.github.io/Romduol-Arcade-Game/lobby</loc>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://kimliheng95-smos.github.io/Khmer-Game-Arena/contact</loc>
+    <loc>https://kimliheng95-smos.github.io/Romduol-Arcade-Game/contact</loc>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://kimliheng95-smos.github.io/Khmer-Game-Arena/play/mario</loc>
+    <loc>https://kimliheng95-smos.github.io/Romduol-Arcade-Game/play/mario</loc>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://kimliheng95-smos.github.io/Khmer-Game-Arena/play/contra</loc>
+    <loc>https://kimliheng95-smos.github.io/Romduol-Arcade-Game/play/contra</loc>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://kimliheng95-smos.github.io/Khmer-Game-Arena/play/tank</loc>
+    <loc>https://kimliheng95-smos.github.io/Romduol-Arcade-Game/play/tank</loc>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://kimliheng95-smos.github.io/Khmer-Game-Arena/play/pacman</loc>
+    <loc>https://kimliheng95-smos.github.io/Romduol-Arcade-Game/play/pacman</loc>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://kimliheng95-smos.github.io/Khmer-Game-Arena/play/snake</loc>
+    <loc>https://kimliheng95-smos.github.io/Romduol-Arcade-Game/play/snake</loc>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://kimliheng95-smos.github.io/Khmer-Game-Arena/play/tetris</loc>
+    <loc>https://kimliheng95-smos.github.io/Romduol-Arcade-Game/play/tetris</loc>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://kimliheng95-smos.github.io/Khmer-Game-Arena/play/bomberman</loc>
+    <loc>https://kimliheng95-smos.github.io/Romduol-Arcade-Game/play/bomberman</loc>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://kimliheng95-smos.github.io/Khmer-Game-Arena/play/galaga</loc>
+    <loc>https://kimliheng95-smos.github.io/Romduol-Arcade-Game/play/galaga</loc>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://kimliheng95-smos.github.io/Khmer-Game-Arena/play/arkanoid</loc>
+    <loc>https://kimliheng95-smos.github.io/Romduol-Arcade-Game/play/arkanoid</loc>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://kimliheng95-smos.github.io/Khmer-Game-Arena/play/flappy</loc>
+    <loc>https://kimliheng95-smos.github.io/Romduol-Arcade-Game/play/flappy</loc>
     <priority>0.8</priority>
   </url>
 </urlset>

@@ -33,7 +33,7 @@ jobs:
           cache-dependency-path: frontend/khmer-card-web/package-lock.json
 
       - run: npm ci
-      - run: npx ng build --base-href /Khmer-Game-Arena/
+      - run: npx ng build --base-href /Romduol-Arcade-Game/
       - run: |
           if [ -f dist/khmer-card-web/browser/index.csr.html ] && [ ! -f dist/khmer-card-web/browser/index.html ]; then
             cp dist/khmer-card-web/browser/index.csr.html dist/khmer-card-web/browser/index.html
