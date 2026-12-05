@@ -17,6 +17,11 @@ export const routes: Routes = [
       import('./features/play/play-page/play-page').then((m) => m.PlayPage),
   },
   {
+    path: 'contact',
+    loadComponent: () =>
+      import('./features/contact/contact-page/contact-page').then((m) => m.ContactPage),
+  },
+  {
     path: '**',
     redirectTo: '',
   },

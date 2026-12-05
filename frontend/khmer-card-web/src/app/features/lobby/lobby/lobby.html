@@ -6,11 +6,12 @@
 
     <nav class="hidden flex-wrap items-center gap-4 text-sm font-medium lg:flex" aria-label="Games">
       <a routerLink="/" class="text-white/80 transition-opacity hover:text-white">Home</a>
-      @for (g of games.slice(0, 5); track g.id) {
+      @for (g of games.slice(0, 4); track g.id) {
         <a [routerLink]="['/play', g.id]" class="text-white/80 transition-opacity hover:text-white">
           {{ g.title }}
         </a>
       }
+      <a routerLink="/contact" class="text-white/80 transition-opacity hover:text-white">Contact</a>
     </nav>
 
     <button

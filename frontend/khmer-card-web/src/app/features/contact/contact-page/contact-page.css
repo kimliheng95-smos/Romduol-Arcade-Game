@@ -1,0 +1,38 @@
+:host {
+  display: block;
+  --c: #c8577a;
+  font-family: 'Manrope', system-ui, sans-serif;
+}
+
+.pastel-page {
+  min-height: 100svh;
+  background:
+    radial-gradient(
+      ellipse 70% 55% at 50% 20%,
+      color-mix(in srgb, var(--c) 82%, #fff 18%) 0%,
+      color-mix(in srgb, var(--c) 92%, #fff 8%) 42%,
+      var(--c) 100%
+    );
+}
+
+.pastel-card {
+  background: rgba(255, 255, 255, 0.14);
+  border: 1px solid rgba(255, 255, 255, 0.34);
+  backdrop-filter: blur(16px);
+  box-shadow: 0 20px 44px rgba(35, 10, 28, 0.22);
+}
+
+.pastel-pill {
+  background: rgba(255, 255, 255, 0.16);
+  border: 1px solid rgba(255, 255, 255, 0.45);
+}
+
+.pastel-cta {
+  background: #ffffff;
+  color: color-mix(in srgb, var(--c) 86%, #000 14%);
+  transition: transform 0.3s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.pastel-cta:hover {
+  transform: scale(1.04);
+}

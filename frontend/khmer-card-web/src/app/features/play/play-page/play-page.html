@@ -6,7 +6,7 @@
       <app-brand-logo linkTo="/" ariaLabel="Khmer Game Arena home" />
 
       <nav class="hidden flex-wrap items-center gap-4 text-sm font-medium md:flex" aria-label="Games">
-        @for (other of otherGames.slice(0, 5); track other.id) {
+        @for (other of otherGames.slice(0, 4); track other.id) {
           <a
             [routerLink]="['/play', other.id]"
             class="transition-opacity"
@@ -19,6 +19,7 @@
             <span aria-hidden="true">{{ other.icon }}</span> {{ other.title }}
           </a>
         }
+        <a routerLink="/contact" class="text-white/75 transition-opacity hover:text-white">Contact</a>
       </nav>
 
       <button
