@@ -5,17 +5,17 @@
         <!-- Creator Photo -->
         <div class="shrink-0 text-center">
           <div
-            class="mx-auto h-36 w-36 overflow-hidden rounded-full border-4 border-white/80 bg-white/20 shadow-xl sm:h-44 sm:w-44"
+            class="mx-auto w-44 overflow-hidden rounded-2xl border-4 border-white/80 bg-white/10 shadow-xl sm:w-52"
           >
             @if (!photoFailed()) {
               <img
                 [src]="creator.photoUrl"
                 [alt]="creator.name"
                 (error)="onPhotoError()"
-                class="h-full w-full object-cover"
+                class="block h-auto w-full"
               />
             } @else {
-              <div class="flex h-full w-full items-center justify-center text-4xl font-bold text-white">
+              <div class="flex aspect-[3/4] w-full items-center justify-center text-4xl font-bold text-white">
                 KL
               </div>
             }
