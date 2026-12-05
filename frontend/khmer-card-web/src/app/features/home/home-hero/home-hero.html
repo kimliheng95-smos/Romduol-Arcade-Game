@@ -45,12 +45,12 @@
     </div>
   </div>
 
-  <!-- 6. Lower UI (Edge-pinned) -->
+  <!-- 3. Lower UI (Gaming HUD) -->
   <div class="lower">
     <p class="para">{{ currentSlide().description }}</p>
 
     <div class="info">
-      <a routerLink="/lobby" class="back">All Games</a>
+      <a routerLink="/lobby" class="back">🕹️ ARCADE · {{ slides.length }} GAMES</a>
       <h1 class="name">
         <span>{{ currentSlide().title }} /</span>
         <span>{{ currentSlide().titleKm }}</span>
@@ -63,21 +63,21 @@
     </div>
 
     <div class="buy">
-      <span class="price">{{ currentSlide().priceLabel }}</span>
+      <span class="price">GAME {{ (currentIndex() + 1).toString().padStart(2, '0') }}</span>
       <div class="step">
         <button type="button" id="minus" class="sb" aria-label="Previous game" (click)="go(-1)">
-          <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round">
-            <path d="M4 8h8" />
+          <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+            <path d="M10 3L5 8l5 5" />
           </svg>
         </button>
-        <span id="qty" class="qty" aria-live="polite">{{ currentIndex() + 1 }}/{{ slides.length }}</span>
+        <span id="qty" class="qty" aria-live="polite">{{ currentIndex() + 1 }} / {{ slides.length }}</span>
         <button type="button" id="plus" class="sb" aria-label="Next game" (click)="go(1)">
-          <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round">
-            <path d="M4 8h8M8 4v8" />
+          <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+            <path d="M6 3l5 5-5 5" />
           </svg>
         </button>
       </div>
-      <button type="button" class="cta" (click)="goToPlay()">Play Now</button>
+      <button type="button" class="cta" (click)="goToPlay()">▶ PLAY NOW</button>
     </div>
   </div>
 </main>

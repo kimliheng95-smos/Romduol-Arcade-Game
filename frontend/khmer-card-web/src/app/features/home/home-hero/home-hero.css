@@ -1,7 +1,7 @@
 :host {
   display: block;
-  --c: #c8577a;
-  --accent: #ffd3df;
+  --c: #7a1c24;
+  --accent: #ffd3d9;
   --ink: #ffffff;
   --u: min(calc(100vw / 1440), calc(100svh / 900));
   --f: var(--u);
@@ -51,12 +51,20 @@
   content: '';
   position: absolute;
   inset: 0;
-  background: radial-gradient(
-    ellipse calc(760 * var(--f)) calc(620 * var(--f)) at calc(50% - 40 * var(--f)) calc(50% - 10 * var(--f)),
-    color-mix(in srgb, var(--bc, var(--c)) 84%, #fff 16%) 0%,
-    color-mix(in srgb, var(--bc, var(--c)) 93%, #fff 7%) 38%,
-    transparent 72%
-  );
+  background:
+    repeating-linear-gradient(
+      0deg,
+      rgba(255, 255, 255, 0.025) 0px,
+      rgba(255, 255, 255, 0.025) 1px,
+      transparent 1px,
+      transparent 4px
+    ),
+    radial-gradient(
+      ellipse calc(760 * var(--f)) calc(620 * var(--f)) at calc(50% - 40 * var(--f)) calc(50% - 10 * var(--f)),
+      color-mix(in srgb, var(--bc, var(--c)) 78%, #fff 22%) 0%,
+      color-mix(in srgb, var(--bc, var(--c)) 90%, #000 10%) 45%,
+      color-mix(in srgb, var(--bc, var(--c)) 65%, #000 35%) 100%
+    );
 }
 
 #bgB {
@@ -301,43 +309,45 @@
   transform: rotate(-8deg);
 }
 
-/* Styled retro game centerpiece cards */
+/* Retro CRT / Arcade Cartridge Centerpiece */
 .piece-card {
   width: 100%;
   height: 100%;
-  border-radius: calc(52 * var(--f));
+  border-radius: calc(36 * var(--f));
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
   gap: calc(12 * var(--f));
-  border: calc(4 * var(--f)) solid rgba(255, 255, 255, 0.88);
+  border: calc(5 * var(--f)) solid rgba(255, 255, 255, 0.85);
   box-shadow:
-    inset 0 calc(6 * var(--f)) calc(24 * var(--f)) rgba(255, 255, 255, 0.35),
-    inset 0 calc(-14 * var(--f)) calc(28 * var(--f)) rgba(20, 8, 28, 0.25);
+    inset 0 0 calc(36 * var(--f)) rgba(0, 0, 0, 0.65),
+    0 0 calc(40 * var(--f)) rgba(255, 255, 255, 0.14);
   overflow: hidden;
   position: relative;
 }
 
 .piece-card.primary {
-  background: radial-gradient(
-    circle at 30% 25%,
-    rgba(255, 255, 255, 0.32) 0%,
-    rgba(255, 255, 255, 0.1) 52%,
-    rgba(15, 8, 24, 0.32) 100%
-  );
-  backdrop-filter: blur(calc(12 * var(--f)));
+  background:
+    repeating-linear-gradient(
+      0deg,
+      rgba(255, 255, 255, 0.04) 0px,
+      rgba(255, 255, 255, 0.04) 2px,
+      transparent 2px,
+      transparent 6px
+    ),
+    radial-gradient(
+      circle at 50% 35%,
+      color-mix(in srgb, var(--c) 75%, #fff 25%) 0%,
+      rgba(8, 10, 22, 0.92) 78%
+    );
 }
 
 .piece-card.secondary {
-  border-radius: 50%;
-  background: radial-gradient(
-    circle at 35% 30%,
-    rgba(255, 255, 255, 0.96) 0%,
-    rgba(255, 255, 255, 0.82) 70%,
-    rgba(235, 235, 245, 0.72) 100%
-  );
-  color: color-mix(in srgb, var(--c) 82%, #000 18%);
+  border-radius: calc(28 * var(--f));
+  background: linear-gradient(160deg, #161b2e 0%, #090b14 100%);
+  border-color: var(--accent);
+  color: #ffffff;
 }
 
 .piece-emoji {

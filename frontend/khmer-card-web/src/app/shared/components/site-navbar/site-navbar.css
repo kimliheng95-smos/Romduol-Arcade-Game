@@ -108,13 +108,14 @@
 }
 
 .ic.user {
-  background: rgba(58, 10, 28, 0.42);
+  background: rgba(15, 23, 42, 0.72);
+  border: 1px solid rgba(255, 255, 255, 0.24);
   color: #ffffff;
 }
 
 .ic.cart {
   background: #ffffff;
-  color: #8f2d4d;
+  color: #0b1024;
 }
 
 .ic .badge {

@@ -6,19 +6,26 @@
 .pastel-play {
   min-height: 100svh;
   background:
+    repeating-linear-gradient(
+      0deg,
+      rgba(255, 255, 255, 0.02) 0px,
+      rgba(255, 255, 255, 0.02) 1px,
+      transparent 1px,
+      transparent 4px
+    ),
     radial-gradient(
       ellipse 70% 55% at 50% 25%,
-      color-mix(in srgb, var(--c, #c8577a) 82%, #fff 18%) 0%,
-      color-mix(in srgb, var(--c, #c8577a) 92%, #fff 8%) 42%,
-      var(--c, #c8577a) 100%
+      color-mix(in srgb, var(--c, #162447) 85%, #fff 15%) 0%,
+      color-mix(in srgb, var(--c, #162447) 70%, #000 30%) 52%,
+      #060812 100%
     );
 }
 
 .pastel-surface {
-  background: rgba(255, 255, 255, 0.14);
-  border: 1px solid rgba(255, 255, 255, 0.34);
+  background: rgba(8, 12, 26, 0.68);
+  border: 1px solid rgba(255, 255, 255, 0.18);
   backdrop-filter: blur(14px);
-  box-shadow: 0 16px 36px rgba(25, 8, 22, 0.2);
+  box-shadow: 0 16px 36px rgba(0, 0, 0, 0.45);
 }
 
 .pastel-modal {
