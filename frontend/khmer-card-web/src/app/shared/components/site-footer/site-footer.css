@@ -12,45 +12,37 @@
   overflow: hidden;
   display: flex;
   align-items: center;
-  background: rgba(6, 8, 18, 0.82);
-  border-top: 1px solid rgba(255, 255, 255, 0.14);
+  background: rgba(6, 8, 18, 0.86);
+  border-top: 1px solid rgba(255, 255, 255, 0.16);
   backdrop-filter: blur(10px);
   -webkit-backdrop-filter: blur(10px);
   font-family: 'Manrope', 'Kantumruy Pro', system-ui, sans-serif;
   font-size: 12px;
   font-weight: 500;
-  color: rgba(255, 255, 255, 0.88);
+  color: rgba(255, 255, 255, 0.92);
 }
 
 .marquee-track {
   display: flex;
+  flex-wrap: nowrap;
   width: max-content;
   white-space: nowrap;
   will-change: transform;
-  animation: marquee-ltr 38s linear infinite;
-}
-
-.marquee-footer:hover .marquee-track {
-  animation-play-state: paused;
+  animation: marquee-ltr 36s linear infinite;
 }
 
 .marquee-item {
-  display: inline-block;
-  padding-right: 16px;
+  flex-shrink: 0;
+  white-space: nowrap;
+  padding-right: 24px;
 }
 
-/* Seamless left-to-right continuous scroll */
+/* Seamless continuous scroll from left to right */
 @keyframes marquee-ltr {
-  0% {
-    transform: translateX(-50%);
+  from {
+    transform: translate3d(-50%, 0, 0);
   }
-  100% {
-    transform: translateX(0%);
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .marquee-track {
-    animation: none;
+  to {
+    transform: translate3d(0%, 0, 0);
   }
 }
