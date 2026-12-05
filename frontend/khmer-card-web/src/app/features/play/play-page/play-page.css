@@ -1,5 +1,53 @@
 :host {
   display: block;
+  font-family: 'Manrope', system-ui, sans-serif;
+}
+
+.pastel-play {
+  min-height: 100svh;
+  background:
+    radial-gradient(
+      ellipse 70% 55% at 50% 25%,
+      color-mix(in srgb, var(--c, #c8577a) 82%, #fff 18%) 0%,
+      color-mix(in srgb, var(--c, #c8577a) 92%, #fff 8%) 42%,
+      var(--c, #c8577a) 100%
+    );
+}
+
+.pastel-surface {
+  background: rgba(255, 255, 255, 0.14);
+  border: 1px solid rgba(255, 255, 255, 0.34);
+  backdrop-filter: blur(14px);
+  box-shadow: 0 16px 36px rgba(25, 8, 22, 0.2);
+}
+
+.pastel-modal {
+  background: color-mix(in srgb, var(--c, #c8577a) 78%, #1a0814 22%);
+  border: 1px solid rgba(255, 255, 255, 0.36);
+  backdrop-filter: blur(18px);
+  box-shadow: 0 24px 56px rgba(15, 5, 15, 0.45);
+}
+
+.pastel-btn {
+  background: rgba(255, 255, 255, 0.16);
+  border: 1px solid rgba(255, 255, 255, 0.42);
+  color: #ffffff;
+  transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+.pastel-btn:hover {
+  background: rgba(255, 255, 255, 0.26);
+}
+
+.pastel-cta {
+  background: #ffffff;
+  color: color-mix(in srgb, var(--c, #c8577a) 86%, #000 14%);
+  font-weight: 600;
+  transition: transform 0.3s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.pastel-cta:hover {
+  transform: scale(1.04);
 }
 
 .game-canvas {

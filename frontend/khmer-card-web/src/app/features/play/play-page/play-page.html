@@ -1,19 +1,22 @@
 @if (info(); as g) {
-  <div class="min-h-screen w-full pb-10 text-white">
+  <div class="pastel-play w-full pb-10 text-white" [style.--c]="g.color">
     <header
-      class="lg-enter mx-auto flex max-w-5xl flex-wrap items-center justify-between gap-3 px-5 py-5 sm:px-8"
+      class="lg-enter mx-auto flex max-w-5xl flex-wrap items-center justify-between gap-3 px-4 py-4 sm:px-8 sm:py-5"
     >
       <app-brand-logo linkTo="/" ariaLabel="Khmer Game Arena home" />
 
-      <nav class="liquid-glass flex flex-wrap items-center gap-1 rounded-xl px-2 py-2" aria-label="Games">
+      <nav class="hidden flex-wrap items-center gap-4 text-sm font-medium md:flex" aria-label="Games">
         @for (other of otherGames; track other.id) {
           <a
             [routerLink]="['/play', other.id]"
-            class="rounded-md px-2.5 py-1.5 text-xs transition-colors sm:text-sm"
-            [class]="other.id === g.id ? 'bg-white/15 text-white' : 'text-white/70 hover:text-white'"
+            class="transition-opacity"
+            [class]="
+              other.id === g.id
+                ? 'text-white underline underline-offset-8 decoration-2'
+                : 'text-white/75 hover:text-white'
+            "
           >
-            <span aria-hidden="true">{{ other.icon }}</span>
-            <span class="hidden sm:inline"> {{ other.title }}</span>
+            <span aria-hidden="true">{{ other.icon }}</span> {{ other.title }}
           </a>
         }
       </nav>
@@ -21,7 +24,7 @@
       <button
         type="button"
         (click)="exitGame()"
-        class="liquid-glass cursor-pointer rounded-full px-4 py-2 text-sm font-medium text-white transition-colors hover:bg-white/5"
+        class="pastel-btn cursor-pointer rounded-full px-4 py-2 text-xs font-semibold sm:text-sm"
       >
         ← All Games
       </button>
@@ -30,7 +33,7 @@
     <main class="mx-auto max-w-5xl px-3 sm:px-8">
       <!-- HUD -->
       <section
-        class="lg-enter lg-d1 liquid-glass-surface mb-3 flex flex-wrap items-center justify-between gap-3 rounded-2xl px-4 py-3"
+        class="lg-enter lg-d1 pastel-surface mb-3 flex flex-wrap items-center justify-between gap-3 rounded-2xl px-4 py-3"
       >
         <div class="flex items-center gap-3">
           <span class="text-2xl" aria-hidden="true">{{ g.icon }}</span>
@@ -65,28 +68,28 @@
           <button
             type="button"
             (click)="openControls()"
-            class="liquid-glass cursor-pointer rounded-full px-3.5 py-2 text-xs font-medium hover:bg-white/10"
+            class="pastel-btn cursor-pointer rounded-full px-3.5 py-2 text-xs font-semibold"
           >
             ⌨ Controls
           </button>
           <button
             type="button"
             (click)="togglePause()"
-            class="liquid-glass cursor-pointer rounded-full px-3.5 py-2 text-xs font-medium hover:bg-white/10"
+            class="pastel-btn cursor-pointer rounded-full px-3.5 py-2 text-xs font-semibold"
           >
             {{ paused() ? '▶ Resume' : '⏸ Pause' }}
           </button>
           <button
             type="button"
             (click)="restart()"
-            class="liquid-glass cursor-pointer rounded-full px-3.5 py-2 text-xs font-medium hover:bg-white/10"
+            class="pastel-btn cursor-pointer rounded-full px-3.5 py-2 text-xs font-semibold"
           >
             ⟳ Restart
           </button>
           <button
             type="button"
             (click)="exitGame()"
-            class="cursor-pointer rounded-full border border-rose-400/35 bg-rose-500/15 px-3.5 py-2 text-xs font-medium text-rose-200 transition-colors hover:bg-rose-500/25"
+            class="pastel-cta cursor-pointer rounded-full px-4 py-2 text-xs font-semibold"
           >
             ✕ Exit
           </button>
@@ -327,7 +330,7 @@
       </section>
 
       <!-- How to play & inline key customizer -->
-      <section class="lg-enter lg-d3 liquid-glass-surface mt-6 rounded-2xl p-5">
+      <section class="lg-enter lg-d3 pastel-surface mt-6 rounded-2xl p-5">
         <div class="flex flex-wrap items-center justify-between gap-3">
           <div>
             <span class="text-xs font-medium uppercase tracking-wider text-white/50">

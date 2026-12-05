@@ -2,7 +2,7 @@ import { Component, Input } from '@angular/core';
 import { RouterLink } from '@angular/router';
 
 /**
- * Minimal Liquid Glass brand mark matching Lucide Infinity (strokeWidth 1.5) + Geist medium text.
+ * Shared sun-ray + Kaushan Script brand mark matching the HomeHero header.
  */
 @Component({
   selector: 'app-brand-logo',
@@ -11,25 +11,29 @@ import { RouterLink } from '@angular/router';
   template: `
     <a
       [routerLink]="linkTo"
-      class="inline-flex items-center gap-2 text-base font-medium text-white no-underline transition-opacity hover:opacity-90"
+      class="inline-flex h-12 w-28 items-center text-white no-underline transition-opacity hover:opacity-90 sm:h-14 sm:w-32"
       [attr.aria-label]="ariaLabel"
     >
-      <svg
-        width="22"
-        height="22"
-        viewBox="0 0 24 24"
-        fill="none"
-        stroke="currentColor"
-        stroke-width="1.5"
-        stroke-linecap="round"
-        stroke-linejoin="round"
-        aria-hidden="true"
-      >
-        <path
-          d="M18.178 8c5.096 0 5.096 8 0 8-5.095 0-7.133-8-12.739-8-4.585 0-4.585 8 0 8 5.606 0 7.644-8 12.74-8z"
-        />
+      <svg viewBox="0 0 170 82" fill="none" class="h-full w-full overflow-visible" aria-hidden="true">
+        <g stroke="#ffffff" stroke-width="3.2" stroke-linecap="round">
+          <path d="M18 22 L11 15" />
+          <path d="M33 13 L31 4" />
+          <path d="M52 12 L56 3" />
+          <path d="M70 17 L78 10" />
+          <path d="M108 72 L101 79" />
+          <path d="M128 70 L131 79" />
+          <path d="M147 64 L155 70" />
+        </g>
+        <text
+          x="4"
+          y="58"
+          transform="rotate(-5 80 50)"
+          fill="#ffffff"
+          style="font-family: 'Kaushan Script', cursive; font-size: 38px;"
+        >
+          Khmer
+        </text>
       </svg>
-      <span>Khmer Arena</span>
     </a>
   `,
 })

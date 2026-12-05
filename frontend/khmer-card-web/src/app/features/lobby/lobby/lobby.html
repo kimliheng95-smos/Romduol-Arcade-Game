@@ -1,18 +1,13 @@
-<div class="min-h-screen w-full pb-16 text-white">
+<div class="pastel-page w-full pb-16 text-white">
   <header
     class="lg-enter mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-4 px-5 py-5 sm:px-8"
   >
     <app-brand-logo linkTo="/" ariaLabel="Khmer Game Arena home" />
 
-    <nav class="liquid-glass hidden items-center gap-1 rounded-xl px-2 py-2 lg:flex" aria-label="Games">
-      <a routerLink="/" class="rounded-md px-3 py-1.5 text-sm text-white/70 transition-colors hover:text-white">
-        Home
-      </a>
+    <nav class="hidden items-center gap-6 text-sm font-medium lg:flex" aria-label="Games">
+      <a routerLink="/" class="text-white/80 transition-opacity hover:text-white">Home</a>
       @for (g of games; track g.id) {
-        <a
-          [routerLink]="['/play', g.id]"
-          class="rounded-md px-3 py-1.5 text-sm text-white/70 transition-colors hover:text-white"
-        >
+        <a [routerLink]="['/play', g.id]" class="text-white/80 transition-opacity hover:text-white">
           {{ g.title }}
         </a>
       }
@@ -21,7 +16,7 @@
     <button
       type="button"
       (click)="randomGame()"
-      class="glass-cta-white cursor-pointer px-4 py-2 text-xs sm:text-sm"
+      class="pastel-cta cursor-pointer rounded-full px-5 py-2.5 text-xs font-semibold sm:text-sm"
     >
       🎲 Surprise Me
     </button>
@@ -30,32 +25,30 @@
   <main class="mx-auto max-w-6xl px-5 pt-4 sm:px-8">
     <section class="lg-enter lg-d1 mb-8 flex flex-col justify-between gap-5 md:flex-row md:items-end">
       <div>
-        <div
-          class="liquid-glass mb-3 inline-flex items-center gap-2 rounded-full px-3.5 py-1 text-xs text-white/80"
-        >
-          <span class="h-1.5 w-1.5 rounded-full bg-emerald-400"></span>
+        <div class="pastel-pill mb-3 inline-flex items-center gap-2 rounded-full px-3.5 py-1 text-xs font-medium text-white">
+          <span class="h-1.5 w-1.5 rounded-full bg-white"></span>
           <span>5 childhood classics · Offline Ready</span>
         </div>
-        <h1 class="text-3xl font-medium tracking-tight text-white sm:text-5xl">
+        <h1 class="text-4xl font-semibold tracking-tight text-white sm:text-5xl">
           Childhood Arcade
         </h1>
-        <p class="mt-2 max-w-xl text-sm leading-relaxed text-white/60">
+        <p class="mt-2 max-w-xl text-sm leading-relaxed text-[#FFD3DF]">
           Pick a game and play right in your browser — no login, no internet needed after loading.
           ជ្រើសរើសល្បែងកុមារភាពរបស់អ្នក!
         </p>
       </div>
 
-      <div class="flex items-center gap-2.5">
+      <div class="flex flex-wrap items-center gap-2.5">
         <a
           routerLink="/"
-          class="liquid-glass rounded-full px-4 py-2 text-xs font-medium text-white transition-colors hover:bg-white/5 sm:text-sm"
+          class="pastel-pill rounded-full px-5 py-2.5 text-xs font-semibold text-white transition-colors hover:bg-white/25 sm:text-sm"
         >
-          Hero View
+          ← Hero Slider
         </a>
         <button
           type="button"
           (click)="randomGame()"
-          class="glass-cta-white cursor-pointer px-5 py-2 text-xs sm:text-sm"
+          class="pastel-cta cursor-pointer rounded-full px-5 py-2.5 text-xs font-semibold sm:text-sm"
         >
           🎲 Surprise Me
         </button>
@@ -66,36 +59,36 @@
       @for (g of games; track g.id; let i = $index) {
         <a
           [routerLink]="['/play', g.id]"
-          class="lg-enter liquid-glass-surface glass-card-hover group flex flex-col rounded-3xl p-6 transition-transform hover:-translate-y-1"
+          class="lg-enter pastel-card group flex flex-col rounded-3xl p-6 transition-transform hover:-translate-y-1"
           [class]="'lg-d' + ((i % 4) + 1)"
           [attr.aria-label]="'Play ' + g.title"
         >
           <div class="flex items-start justify-between">
             <span
-              class="flex h-16 w-16 items-center justify-center rounded-2xl text-4xl"
-              [style.background]="g.color + '33'"
+              class="flex h-16 w-16 items-center justify-center rounded-2xl border border-white/50 bg-white/20 text-4xl shadow-inner"
               aria-hidden="true"
             >
               {{ g.icon }}
             </span>
-            <span class="liquid-glass rounded-full px-3 py-1 text-[11px] font-medium text-white/80">
+            <span class="pastel-pill rounded-full px-3 py-1 text-[11px] font-semibold text-white">
               {{ g.genre }}
             </span>
           </div>
 
-          <h2 class="mt-5 text-2xl font-medium">{{ g.title }}</h2>
-          <p class="text-sm text-white/55">{{ g.titleKm }}</p>
-          <p class="mt-3 flex-1 text-sm leading-relaxed text-white/65">{{ g.tagline }}</p>
+          <h2 class="mt-5 text-2xl font-semibold tracking-tight">{{ g.title }}</h2>
+          <p class="text-sm text-white/80">{{ g.titleKm }}</p>
+          <p class="mt-3 flex-1 text-sm leading-relaxed text-white/85">{{ g.tagline }}</p>
 
-          <div class="mt-5 flex items-center justify-between border-t border-white/10 pt-4">
+          <div class="mt-5 flex items-center justify-between border-t border-white/20 pt-4">
             <div>
-              <p class="text-[10px] uppercase tracking-wider text-white/50">Best score</p>
-              <p class="font-mono text-base font-semibold text-amber-300">
+              <p class="text-[10px] font-semibold uppercase tracking-wider text-white/70">Best score</p>
+              <p class="font-mono text-base font-bold text-white">
                 {{ bestScores()[g.id] ?? 0 }}
               </p>
             </div>
             <span
-              class="rounded-full bg-white px-5 py-2 text-sm font-medium text-black transition-colors group-hover:bg-white/90"
+              class="pastel-cta rounded-full px-5 py-2 text-sm font-semibold"
+              [style.color]="'color-mix(in srgb, ' + g.color + ' 85%, #000 15%)'"
             >
               Play ▶
             </span>
