@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://kimliheng95-smos.github.io/Khmer-Game-Arena/sitemap.xml
