@@ -75,17 +75,17 @@
     <div class="hidden items-center gap-3 md:flex">
       <button
         type="button"
-        (click)="goToAccount()"
+        (click)="goToLobby()"
         class="liquid-glass cursor-pointer rounded-full px-4 py-2.5 text-sm font-medium text-white transition-colors hover:bg-white/5"
       >
-        {{ isLoggedIn() ? 'My Games' : 'Log in' }}
+        All Games
       </button>
       <button
         type="button"
-        (click)="goToBegin()"
+        (click)="goToPlay()"
         class="cursor-pointer rounded-full bg-white px-4 py-2.5 text-sm font-medium text-black transition-colors hover:bg-white/90"
       >
-        {{ isLoggedIn() ? 'Pick a Game' : 'Begin Now' }}
+        Play Now
       </button>
     </div>
 
@@ -140,17 +140,17 @@
       <div class="mt-2 flex gap-2 border-t border-white/10 pt-3">
         <button
           type="button"
-          (click)="goToAccount()"
+          (click)="goToLobby()"
           class="liquid-glass flex-1 cursor-pointer rounded-full px-4 py-2.5 text-sm font-medium text-white transition-colors hover:bg-white/5"
         >
-          {{ isLoggedIn() ? 'My Games' : 'Log in' }}
+          All Games
         </button>
         <button
           type="button"
-          (click)="goToBegin()"
+          (click)="goToPlay()"
           class="flex-1 cursor-pointer rounded-full bg-white px-4 py-2.5 text-sm font-medium text-black transition-colors hover:bg-white/90"
         >
-          {{ isLoggedIn() ? 'Pick a Game' : 'Begin Now' }}
+          Play Now
         </button>
       </div>
     </div>

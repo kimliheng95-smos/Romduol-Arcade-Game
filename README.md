@@ -1,7 +1,7 @@
 # Khmer Game Arena
 
-Play five childhood classics right in your browser — no betting, no cards, just nostalgia and high scores.
-(លេងល្បែងកុមារភាពទាំង ៥ នៅលើ browser របស់អ្នក)
+Play five childhood classics right in your browser — 100% offline-ready, no login or register required.
+(លេងល្បែងកុមារភាពទាំង ៥ នៅលើ browser របស់អ្នក ដោយមិនបាច់ login ឬ internet ក្រោយ load)
 
 ## Games Included
 | Game | Genre | Goal |
@@ -13,33 +13,19 @@ Play five childhood classics right in your browser — no betting, no cards, jus
 | **Snake** (ពស់ស៊ីផ្លែឈើ) | Arcade | Eat apples, grow longer, never bite yourself |
 
 Controls and rules are shown in-game (keyboard on desktop, on-screen buttons on phones).
-Best scores are stored in your browser (`localStorage`). Details: [docs/GAMES.md](docs/GAMES.md).
+Best scores are stored locally in your browser (`localStorage`). Details: [docs/GAMES.md](docs/GAMES.md).
 
-- Requirements: [docs/PRD.md](docs/PRD.md) · API: [docs/API.md](docs/API.md) · Database: [docs/ERD.md](docs/ERD.md)
-
-## Run it
-
-### 1. Database
-PostgreSQL on `localhost:5433` with a database named `khmer_card_arena` (credentials in
-`backend/src/main/resources/application.properties`). Tables are created automatically.
-The database is only used for accounts (register / login / profile).
-
-### 2. Backend (`http://localhost:8080`)
-```powershell
-cd backend
-.\mvnw.cmd spring-boot:run
-```
-
-### 3. Frontend (`http://localhost:4200`)
+## Run it (Frontend Only)
 ```powershell
 cd frontend\khmer-card-web
 npm install
-npm start                        # Local only: http://localhost:4200/login
-npx ng serve --host 0.0.0.0      # Same Wi-Fi / LAN friends too
+npm start                        # Local: http://localhost:4200
+npx ng serve --host 0.0.0.0      # Same Wi-Fi / LAN devices
 ```
 
-## Tests
+## Tests & Production Build
 ```powershell
-cd backend; .\mvnw.cmd test
-cd frontend\khmer-card-web; npx ng test --watch=false
+cd frontend\khmer-card-web
+npx ng test --watch=false
+npx ng build --base-href /Khmer-Game-Arena/
 ```

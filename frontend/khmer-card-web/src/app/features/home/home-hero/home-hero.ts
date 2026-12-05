@@ -21,7 +21,6 @@ export class HomeHero {
   readonly menuOpen = signal(false);
   readonly gamesMenuOpen = signal(false);
   readonly showRules = signal(false);
-  readonly isLoggedIn = signal(false);
 
   readonly currentGame = computed(() => this.games[this.currentIndex()]);
 
@@ -29,7 +28,6 @@ export class HomeHero {
 
   constructor() {
     afterNextRender(() => {
-      this.isLoggedIn.set(Boolean(localStorage.getItem('token')));
       this.startAutoRotate();
 
       this.destroyRef.onDestroy(() => {
@@ -89,34 +87,14 @@ export class HomeHero {
     this.showRules.set(false);
   }
 
-  private hasToken(): boolean {
-    return typeof localStorage !== 'undefined' && Boolean(localStorage.getItem('token'));
-  }
-
-  goToAccount(): void {
-    this.menuOpen.set(false);
-    void this.router.navigate([this.hasToken() ? '/lobby' : '/login']);
-  }
-
-  goToBegin(): void {
-    this.menuOpen.set(false);
-    void this.router.navigate([this.hasToken() ? '/lobby' : '/register']);
-  }
-
   goToLobby(): void {
     this.menuOpen.set(false);
-    void this.router.navigate([this.hasToken() ? '/lobby' : '/login']);
+    void this.router.navigate(['/lobby']);
   }
 
-  /** Play the featured game (log in first when needed; the game id is carried over). */
   goToPlay(): void {
     this.menuOpen.set(false);
     this.showRules.set(false);
-    const game = this.currentGame();
-    if (this.hasToken()) {
-      void this.router.navigate(['/play', game.id]);
-      return;
-    }
-    void this.router.navigate(['/login'], { queryParams: { game: game.id } });
+    void this.router.navigate(['/play', this.currentGame().id]);
   }
 }

@@ -18,84 +18,13 @@
       }
     </nav>
 
-    <div class="relative">
-      <button
-        type="button"
-        (click)="toggleProfile()"
-        aria-label="Player account menu"
-        class="liquid-glass flex cursor-pointer items-center gap-2 rounded-full py-1.5 pl-2 pr-3.5 text-sm font-medium text-white transition-colors hover:bg-white/5"
-      >
-        <span
-          class="flex h-7 w-7 items-center justify-center rounded-full bg-white text-xs font-bold text-black"
-        >
-          {{ (user()?.displayName || user()?.username || 'P').charAt(0).toUpperCase() }}
-        </span>
-        <span class="hidden sm:inline">{{ user()?.displayName || 'Profile' }}</span>
-        <span class="text-[11px] opacity-65">▼</span>
-      </button>
-
-      @if (isProfileOpen()) {
-        <div class="lg-dropdown-in liquid-glass-surface absolute right-0 top-12 z-50 w-72 rounded-2xl p-4">
-          @if (!isEditingProfile()) {
-            <h3 class="font-medium text-white">{{ user()?.displayName }}</h3>
-            <p class="mt-0.5 text-sm text-white/60">&#64;{{ user()?.username }}</p>
-            <p class="mt-0.5 break-all text-xs text-white/45">{{ user()?.email }}</p>
-
-            <div class="my-3.5 border-t border-white/10"></div>
-
-            <div class="space-y-2">
-              <button
-                type="button"
-                (click)="startEditProfile()"
-                class="liquid-glass w-full cursor-pointer rounded-xl px-4 py-2 text-left text-sm font-medium text-white transition-colors hover:bg-white/10"
-              >
-                ✎ Edit Profile
-              </button>
-              <button
-                type="button"
-                (click)="logout()"
-                class="w-full cursor-pointer rounded-xl border border-rose-400/30 bg-rose-500/15 px-4 py-2 text-left text-sm font-medium text-rose-200 transition-colors hover:bg-rose-500/25"
-              >
-                ↪ Log out
-              </button>
-            </div>
-          } @else {
-            <h3 class="mb-3 font-medium">Edit Profile</h3>
-            <form (ngSubmit)="saveProfile()" class="space-y-3">
-              <div>
-                <label class="mb-1 block text-xs text-white/65">Display Name</label>
-                <input type="text" name="displayName" [(ngModel)]="editDisplayName" class="glass-input" />
-              </div>
-              <div>
-                <label class="mb-1 block text-xs text-white/65">Email</label>
-                <input type="email" name="email" [(ngModel)]="editEmail" class="glass-input" />
-              </div>
-
-              @if (profileError()) {
-                <p class="text-xs text-rose-300">{{ profileError() }}</p>
-              }
-
-              <div class="flex gap-2">
-                <button
-                  type="submit"
-                  [disabled]="isSavingProfile()"
-                  class="glass-cta-white flex-1 cursor-pointer py-2 text-sm"
-                >
-                  {{ isSavingProfile() ? 'Saving...' : 'Save' }}
-                </button>
-                <button
-                  type="button"
-                  (click)="cancelEditProfile()"
-                  class="liquid-glass cursor-pointer rounded-full px-3.5 py-2 text-sm text-white hover:bg-white/10"
-                >
-                  Cancel
-                </button>
-              </div>
-            </form>
-          }
-        </div>
-      }
-    </div>
+    <button
+      type="button"
+      (click)="randomGame()"
+      class="glass-cta-white cursor-pointer px-4 py-2 text-xs sm:text-sm"
+    >
+      🎲 Surprise Me
+    </button>
   </header>
 
   <main class="mx-auto max-w-6xl px-5 pt-4 sm:px-8">
@@ -105,18 +34,15 @@
           class="liquid-glass mb-3 inline-flex items-center gap-2 rounded-full px-3.5 py-1 text-xs text-white/80"
         >
           <span class="h-1.5 w-1.5 rounded-full bg-emerald-400"></span>
-          <span>5 childhood classics ready</span>
+          <span>5 childhood classics · Offline Ready</span>
         </div>
         <h1 class="text-3xl font-medium tracking-tight text-white sm:text-5xl">
-          Welcome, {{ user()?.displayName || user()?.username || 'Player' }}
+          Childhood Arcade
         </h1>
         <p class="mt-2 max-w-xl text-sm leading-relaxed text-white/60">
-          Pick a game and play right in your browser. Beat your best score — no betting, just
-          nostalgia. ជ្រើសរើសល្បែងកុមារភាពរបស់អ្នក!
+          Pick a game and play right in your browser — no login, no internet needed after loading.
+          ជ្រើសរើសល្បែងកុមារភាពរបស់អ្នក!
         </p>
-        @if (isLoading()) {
-          <p class="mt-2 text-xs text-white/45">Syncing profile...</p>
-        }
       </div>
 
       <div class="flex items-center gap-2.5">
@@ -135,19 +61,6 @@
         </button>
       </div>
     </section>
-
-    @if (successMessage()) {
-      <div
-        class="lg-enter mb-6 rounded-2xl border border-emerald-400/35 bg-emerald-500/15 p-4 text-sm text-emerald-200"
-      >
-        {{ successMessage() }}
-      </div>
-    }
-    @if (errorMessage()) {
-      <div class="lg-enter mb-6 rounded-2xl border border-rose-400/35 bg-rose-500/15 p-4 text-sm text-rose-200">
-        {{ errorMessage() }}
-      </div>
-    }
 
     <section class="grid gap-5 sm:grid-cols-2 lg:grid-cols-3" aria-label="Games">
       @for (g of games; track g.id; let i = $index) {

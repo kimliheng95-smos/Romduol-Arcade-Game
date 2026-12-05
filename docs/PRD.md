@@ -1,16 +1,16 @@
 # Khmer Game Arena — Product Requirements
 
 ## Vision
-A web arcade of childhood classics. Players sign up, pick a game from the lobby and play instantly
-in the browser. No gambling, no virtual money — only fun and personal high scores.
+An offline-ready browser arcade of childhood classics. Players open the site, pick any of the
+five retro games from the lobby, and play immediately — no login, no registration, no server needed.
 
 ## Games
 Super Mario (platformer), Contra (run & gun), Tank 1990 (Battle City), Pac-Man (maze) and Snake (arcade).
 See [GAMES.md](GAMES.md).
 
 ## Core Features
-- **Accounts**: register, login (JWT), profile editing.
-- **Lobby**: game picker with best scores and a "Surprise Me" random game button.
-- **Play page**: canvas game, score / best / lives HUD, pause, restart, how-to-play overlay,
+- **Instant Offline Play**: All five games run locally in the browser on an HTML canvas (`640×360`).
+- **Lobby**: Game picker with local best scores and a "Surprise Me" random game button.
+- **Play Page**: Canvas game, score / best / lives HUD, pause, restart, how-to-play overlay,
   keyboard controls on desktop and on-screen touch controls on phones/tablets.
-- **High scores**: stored locally in the browser (`kga-best-<game>`).
+- **High Scores**: Stored locally in the browser (`kga-best-<game>`).
