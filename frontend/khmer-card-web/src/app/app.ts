@@ -11,7 +11,7 @@ export const BG_VIDEO =
   templateUrl: './app.html',
 })
 export class App {
-  protected readonly title = signal('khmer-card-web');
+  protected readonly title = signal('Khmer Game Arena');
   readonly bgVideo = BG_VIDEO;
 
   @ViewChild('bgVideoEl') private bgVideoEl?: ElementRef<HTMLVideoElement>;
