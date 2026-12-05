@@ -23,6 +23,7 @@ import { soundFx } from '../../../core/games/sound-fx';
     '(window:keydown)': 'onKey($event, true)',
     '(window:keyup)': 'onKey($event, false)',
     '(window:blur)': 'game?.releaseAll()',
+    '(document:fullscreenchange)': 'onFullscreenChange()',
   },
 })
 export class PlayPage {
@@ -30,6 +31,7 @@ export class PlayPage {
   private router = inject(Router);
   private destroyRef = inject(DestroyRef);
   private canvasRef = viewChild<ElementRef<HTMLCanvasElement>>('canvas');
+  private stageRef = viewChild<ElementRef<HTMLElement>>('stageWrap');
 
   readonly info = signal<GameInfo | null>(null);
   readonly score = signal(0);
@@ -39,6 +41,7 @@ export class PlayPage {
   readonly paused = signal(false);
   readonly loading = signal(true);
   readonly muted = signal(soundFx.isMuted());
+  readonly isFullscreen = signal(false);
   readonly showHelp = signal(true);
   readonly showControls = signal(false);
   readonly listeningAction = signal<Action | null>(null);
@@ -158,6 +161,29 @@ export class PlayPage {
     this.muted.set(next);
   }
 
+  async toggleFullscreen(): Promise<void> {
+    const next = !this.isFullscreen();
+    this.isFullscreen.set(next);
+    const el = this.stageRef()?.nativeElement;
+    try {
+      if (next && el?.requestFullscreen && !document.fullscreenElement) {
+        await el.requestFullscreen();
+        const orient = screen.orientation as { lock?: (o: string) => Promise<void> } | undefined;
+        await orient?.lock?.('landscape').catch(() => undefined);
+      } else if (!next && document.fullscreenElement) {
+        await document.exitFullscreen();
+      }
+    } catch {
+      // Fallback CSS fullscreen remains active (e.g., iOS Safari)
+    }
+  }
+
+  onFullscreenChange(): void {
+    if (typeof document !== 'undefined' && !document.fullscreenElement && this.isFullscreen()) {
+      this.isFullscreen.set(false);
+    }
+  }
+
   restart(): void {
     this.paused.set(false);
     this.showControls.set(false);
@@ -166,6 +192,10 @@ export class PlayPage {
   }
 
   exitGame(): void {
+    if (typeof document !== 'undefined' && document.fullscreenElement) {
+      void document.exitFullscreen().catch(() => undefined);
+    }
+    this.isFullscreen.set(false);
     this.game?.stop();
     void this.router.navigate(['/lobby']);
   }

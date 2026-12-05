@@ -37,6 +37,13 @@
         <div class="flex flex-wrap items-center gap-2">
           <button
             type="button"
+            (click)="toggleFullscreen()"
+            class="pastel-btn cursor-pointer rounded-full px-3.5 py-2 text-xs font-semibold"
+          >
+            {{ isFullscreen() ? '✕ Exit Full' : '⛶ Fullscreen' }}
+          </button>
+          <button
+            type="button"
             (click)="toggleMute()"
             class="pastel-btn cursor-pointer rounded-full px-3.5 py-2 text-xs font-semibold"
           >
@@ -73,11 +80,48 @@
         </div>
       </section>
 
-      <!-- Screen -->
-      <section
-        class="lg-enter lg-d2 relative overflow-hidden rounded-2xl border border-white/10 shadow-2xl"
-        [style.box-shadow]="'0 0 60px ' + g.color + '33'"
-      >
+      <!-- Screen + Touch Stage (supports mobile Fullscreen) -->
+      <div #stageWrap class="play-stage relative" [class.is-fullscreen]="isFullscreen()">
+        @if (isFullscreen()) {
+          <div
+            class="absolute top-2.5 left-3 right-3 z-30 flex items-center justify-between gap-2 pointer-events-none"
+          >
+            <div class="pointer-events-auto rounded-full bg-black/60 px-3 py-1 text-xs font-mono backdrop-blur">
+              {{ score() }} pts ·
+              @for (i of [0, 1, 2]; track i) {
+                <span [class]="heart(i) ? 'text-rose-400' : 'text-white/25'">♥</span>
+              }
+            </div>
+            <div class="pointer-events-auto flex items-center gap-1.5">
+              <button
+                type="button"
+                (click)="toggleMute()"
+                class="rounded-full bg-black/65 px-3 py-1.5 text-xs font-semibold text-white backdrop-blur"
+              >
+                {{ muted() ? '🔇' : '🔊' }}
+              </button>
+              <button
+                type="button"
+                (click)="togglePause()"
+                class="rounded-full bg-black/65 px-3 py-1.5 text-xs font-semibold text-white backdrop-blur"
+              >
+                {{ paused() ? '▶' : '⏸' }}
+              </button>
+              <button
+                type="button"
+                (click)="toggleFullscreen()"
+                class="rounded-full bg-white px-3.5 py-1.5 text-xs font-semibold text-black"
+              >
+                ✕ Exit Full
+              </button>
+            </div>
+          </div>
+        }
+
+        <section
+          class="screen-box lg-enter lg-d2 relative overflow-hidden rounded-2xl border border-white/10 shadow-2xl"
+          [style.box-shadow]="'0 0 60px ' + g.color + '33'"
+        >
         <canvas
           #canvas
           class="game-canvas block"
@@ -224,7 +268,7 @@
       </section>
 
       <!-- Touch controls (phones / tablets) -->
-      <section class="mt-4 flex items-center justify-between gap-4 px-2 lg:hidden" aria-label="Touch controls">
+      <section class="touch-pad mt-4 flex items-center justify-between gap-4 px-2 lg:hidden" aria-label="Touch controls">
         <div class="grid grid-cols-3 grid-rows-3 gap-1.5">
           <span></span>
           <button
@@ -305,6 +349,7 @@
           }
         </div>
       </section>
+      </div>
 
       <!-- How to play & inline key customizer -->
       <section class="lg-enter lg-d3 pastel-surface mt-6 rounded-2xl p-5">
