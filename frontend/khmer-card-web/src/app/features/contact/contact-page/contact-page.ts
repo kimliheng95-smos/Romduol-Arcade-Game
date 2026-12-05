@@ -1,11 +1,9 @@
 import { Component, signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
 
-import { BrandLogo } from '../../../shared/components/brand-logo/brand-logo';
-
 @Component({
   selector: 'app-contact-page',
-  imports: [RouterLink, BrandLogo],
+  imports: [RouterLink],
   templateUrl: './contact-page.html',
   styleUrl: './contact-page.css',
 })

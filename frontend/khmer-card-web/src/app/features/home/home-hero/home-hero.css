@@ -535,7 +535,7 @@
     flex-direction: column;
     height: auto;
     min-height: 100svh;
-    padding: 0 calc(22 * var(--m)) calc(28 * var(--m));
+    padding: calc(122 * var(--m)) calc(22 * var(--m)) calc(28 * var(--m));
     overflow-x: hidden;
     overflow-y: auto;
   }
@@ -643,6 +643,10 @@
     --m: min(calc(100vw / 900), calc(100svh / 400));
     --u: var(--m);
     --f: min(calc(100vw * 0.62 / 885), calc(100svh * 0.78 / 540));
+  }
+
+  .hero {
+    padding-top: calc(74 * var(--m));
   }
 
   .links {

@@ -1,37 +1,6 @@
 @if (info(); as g) {
   <div class="pastel-play w-full pb-10 text-white" [style.--c]="g.color">
-    <header
-      class="lg-enter mx-auto flex max-w-5xl flex-wrap items-center justify-between gap-3 px-4 py-4 sm:px-8 sm:py-5"
-    >
-      <app-brand-logo linkTo="/" ariaLabel="Khmer Game Arena home" />
-
-      <nav class="hidden flex-wrap items-center gap-4 text-sm font-medium md:flex" aria-label="Games">
-        @for (other of otherGames.slice(0, 4); track other.id) {
-          <a
-            [routerLink]="['/play', other.id]"
-            class="transition-opacity"
-            [class]="
-              other.id === g.id
-                ? 'text-white underline underline-offset-8 decoration-2'
-                : 'text-white/75 hover:text-white'
-            "
-          >
-            <span aria-hidden="true">{{ other.icon }}</span> {{ other.title }}
-          </a>
-        }
-        <a routerLink="/contact" class="text-white/75 transition-opacity hover:text-white">Contact</a>
-      </nav>
-
-      <button
-        type="button"
-        (click)="exitGame()"
-        class="pastel-btn cursor-pointer rounded-full px-4 py-2 text-xs font-semibold sm:text-sm"
-      >
-        ← All {{ otherGames.length }} Games
-      </button>
-    </header>
-
-    <main class="mx-auto max-w-5xl px-3 sm:px-8">
+    <main class="mx-auto max-w-5xl px-3 pt-28 sm:px-8 lg:pt-32">
       <!-- HUD -->
       <section
         class="lg-enter lg-d1 pastel-surface mb-3 flex flex-wrap items-center justify-between gap-3 rounded-2xl px-4 py-3"

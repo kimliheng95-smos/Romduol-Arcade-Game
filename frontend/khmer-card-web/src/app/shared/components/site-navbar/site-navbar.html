@@ -1,0 +1,41 @@
+<header class="site-nav" aria-label="Site header">
+  <a routerLink="/" class="logo" aria-label="Khmer Arena home">
+    <svg viewBox="0 0 170 82" fill="none">
+      <g stroke="#ffffff" stroke-width="3.2" stroke-linecap="round">
+        <path d="M18 22 L11 15" />
+        <path d="M33 13 L31 4" />
+        <path d="M52 12 L56 3" />
+        <path d="M70 17 L78 10" />
+        <path d="M108 72 L101 79" />
+        <path d="M128 70 L131 79" />
+        <path d="M147 64 L155 70" />
+      </g>
+      <text x="4" y="58" transform="rotate(-5 80 50)" class="logo-word">Khmer</text>
+    </svg>
+  </a>
+
+  <nav class="links" aria-label="Main">
+    <a routerLink="/" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">Home</a>
+    <a routerLink="/play/mario" routerLinkActive="active">Mario</a>
+    <a routerLink="/play/contra" routerLinkActive="active">Contra</a>
+    <a routerLink="/lobby" routerLinkActive="active">All {{ totalGames }} Games</a>
+    <a routerLink="/contact" routerLinkActive="active">Contact</a>
+  </nav>
+
+  <div class="icons">
+    <a routerLink="/lobby" class="ic user" aria-label="All games lobby">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+        <rect x="4" y="4" width="6.5" height="6.5" rx="1.5" />
+        <rect x="13.5" y="4" width="6.5" height="6.5" rx="1.5" />
+        <rect x="4" y="13.5" width="6.5" height="6.5" rx="1.5" />
+        <rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.5" />
+      </svg>
+    </a>
+    <a routerLink="/play/mario" class="ic cart" aria-label="Quick play">
+      <svg viewBox="0 0 24 24" fill="currentColor">
+        <path d="M8 5.5v13l11-6.5-11-6.5z" />
+      </svg>
+      <span class="badge">{{ totalGames }}</span>
+    </a>
+  </div>
+</header>

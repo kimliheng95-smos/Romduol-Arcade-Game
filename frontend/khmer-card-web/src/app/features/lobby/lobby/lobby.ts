@@ -2,10 +2,9 @@ import { Component, afterNextRender, inject, signal } from '@angular/core';
 import { Router, RouterLink } from '@angular/router';
 
 import { GameInfo, GAMES } from '../../../core/games/game-registry';
-import { BrandLogo } from '../../../shared/components/brand-logo/brand-logo';
 
 @Component({
-  imports: [RouterLink, BrandLogo],
+  imports: [RouterLink],
   selector: 'app-lobby',
   styleUrl: './lobby.css',
   templateUrl: './lobby.html',

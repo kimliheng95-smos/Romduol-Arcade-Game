@@ -1,13 +1,5 @@
-import {
-  Component,
-  DestroyRef,
-  ElementRef,
-  afterNextRender,
-  inject,
-  signal,
-  viewChild,
-} from '@angular/core';
-import { ActivatedRoute, Router, RouterLink } from '@angular/router';
+import { Component, DestroyRef, ElementRef, afterNextRender, inject, signal, viewChild } from '@angular/core';
+import { ActivatedRoute, Router } from '@angular/router';
 
 import { Action, BaseGame, GameState } from '../../../core/games/base-game';
 import { GameInfo, GAMES, getGame } from '../../../core/games/game-registry';
@@ -21,11 +13,9 @@ import {
   resolveKeyAction,
   saveKeyBindings,
 } from '../../../core/games/key-bindings';
-import { BrandLogo } from '../../../shared/components/brand-logo/brand-logo';
-
 @Component({
   selector: 'app-play-page',
-  imports: [RouterLink, BrandLogo],
+  imports: [],
   templateUrl: './play-page.html',
   styleUrl: './play-page.css',
   host: {
