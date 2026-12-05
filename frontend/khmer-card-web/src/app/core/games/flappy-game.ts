@@ -33,11 +33,15 @@ export class FlappyGame extends BaseGame {
       if (flap) {
         this.started = true;
         this.vy = -290;
+        this.sfx('flap');
       }
       return;
     }
 
-    if (flap) this.vy = -290;
+    if (flap) {
+      this.vy = -290;
+      this.sfx('flap');
+    }
     this.vy = Math.min(this.vy + 900 * dt, 480);
     this.by += this.vy * dt;
 
@@ -53,6 +57,7 @@ export class FlappyGame extends BaseGame {
       if (!p.scored && p.x + PIPE_W < 140) {
         p.scored = true;
         this.addScore(10);
+        this.sfx('coin');
       }
       const hitTop = rectsOverlap(140, this.by, 24, 18, p.x, 0, PIPE_W, p.gapY);
       const hitBot = rectsOverlap(140, this.by, 24, 18, p.x, p.gapY + GAP, PIPE_W, this.H - GROUND_H - (p.gapY + GAP));

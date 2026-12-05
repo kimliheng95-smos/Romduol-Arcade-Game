@@ -1,3 +1,5 @@
+import { SoundName, soundFx } from './sound-fx';
+
 export type Action = 'left' | 'right' | 'up' | 'down' | 'a' | 'b';
 export type GameState = 'playing' | 'over' | 'won';
 
@@ -123,11 +125,16 @@ export abstract class BaseGame {
     this.host.onLives(lives);
   }
 
+  protected sfx(name: SoundName): void {
+    soundFx.play(name);
+  }
+
   protected finish(won: boolean): void {
     if (this.state !== 'playing') {
       return;
     }
     this.state = won ? 'won' : 'over';
+    this.sfx(won ? 'win' : 'gameover');
     this.host.onState(this.state);
   }
 

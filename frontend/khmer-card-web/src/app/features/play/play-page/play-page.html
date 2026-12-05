@@ -37,6 +37,13 @@
         <div class="flex flex-wrap items-center gap-2">
           <button
             type="button"
+            (click)="toggleMute()"
+            class="pastel-btn cursor-pointer rounded-full px-3.5 py-2 text-xs font-semibold"
+          >
+            {{ muted() ? '🔇 Muted' : '🔊 Sound' }}
+          </button>
+          <button
+            type="button"
             (click)="openControls()"
             class="pastel-btn cursor-pointer rounded-full px-3.5 py-2 text-xs font-semibold"
           >

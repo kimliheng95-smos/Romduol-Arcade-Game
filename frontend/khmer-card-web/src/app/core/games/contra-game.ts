@@ -251,6 +251,7 @@ export class ContraGame extends BaseGame {
         br.fuse -= dt;
         if (br.fuse <= 0) {
           br.intact = false;
+          this.sfx('boom');
           this.sparks.push({ x: br.x + 20, y: br.y + 4, t: 0.35, r: 22 });
         }
       }
@@ -329,6 +330,7 @@ export class ContraGame extends BaseGame {
       } else {
         p.vy = -445;
         p.onGround = false;
+        this.sfx('jump');
       }
     }
     this.drop = Math.max(0, this.drop - dt);
@@ -352,6 +354,7 @@ export class ContraGame extends BaseGame {
   }
 
   private shoot(dx: number, dy: number): void {
+    this.sfx(this.weapon === 'S' ? 'laser' : 'shoot');
     const p = this.p;
     const len = Math.hypot(dx, dy) || 1;
     const ox = p.x + p.w / 2 + (dx / len) * 12;
@@ -519,6 +522,7 @@ export class ContraGame extends BaseGame {
         if (c.kind === 'B') this.barrier = 8;
         else this.weapon = c.kind;
         this.addScore(500);
+        this.sfx('powerup');
       }
     }
     this.capsules = this.capsules.filter((c) => !c.taken && c.y < this.H + 30);
@@ -527,6 +531,7 @@ export class ContraGame extends BaseGame {
   private kill(force = false): void {
     if ((!force && (this.invuln > 0 || this.barrier > 0)) || this.dying > 0) return;
     this.setLives(this.lives - 1);
+    this.sfx('hit');
     this.dying = 1.1;
     this.p.vy = -310;
     this.weapon = 'N';
@@ -562,6 +567,7 @@ export class ContraGame extends BaseGame {
             s.dead = true;
             used = true;
             this.addScore(s.kind === 'sniper' ? 200 : 100);
+            this.sfx('boom');
             this.sparks.push({ x: s.x + 8, y: s.y + 14, t: 0.25, r: 15 });
             break;
           }

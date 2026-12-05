@@ -123,6 +123,9 @@ export class TetrisGame extends BaseGame {
     if (cleared > 0) {
       this.lines += cleared;
       this.addScore([0, 100, 300, 500, 800][cleared] ?? cleared * 200);
+      this.sfx('clear');
+    } else {
+      this.sfx('bounce');
     }
     this.spawnPiece();
   }
@@ -136,13 +139,17 @@ export class TetrisGame extends BaseGame {
     }
     if (this.pressed.has('up') || this.pressed.has('b')) {
       const rot = this.rotate(this.cur.shape);
-      if (!this.collides(rot, this.cur.x, this.cur.y)) this.cur.shape = rot;
-      else if (!this.collides(rot, this.cur.x - 1, this.cur.y)) {
+      if (!this.collides(rot, this.cur.x, this.cur.y)) {
+        this.cur.shape = rot;
+        this.sfx('rotate');
+      } else if (!this.collides(rot, this.cur.x - 1, this.cur.y)) {
         this.cur.shape = rot;
         this.cur.x--;
+        this.sfx('rotate');
       } else if (!this.collides(rot, this.cur.x + 1, this.cur.y)) {
         this.cur.shape = rot;
         this.cur.x++;
+        this.sfx('rotate');
       }
     }
     if (this.pressed.has('a')) {

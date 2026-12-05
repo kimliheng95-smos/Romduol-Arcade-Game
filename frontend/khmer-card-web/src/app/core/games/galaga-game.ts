@@ -54,6 +54,7 @@ export class GalagaGame extends BaseGame {
     if ((this.held.has('a') || this.held.has('b') || this.held.has('up')) && this.cd <= 0) {
       this.cd = 0.2;
       this.lasers.push({ x: this.px + 11, y: this.H - 42, vy: -440, fromPlayer: true });
+      this.sfx('laser');
     }
 
     const sway = Math.sin(this.time * 2.1) * 42;
@@ -88,6 +89,7 @@ export class GalagaGame extends BaseGame {
           hit.dead = true;
           l.y = -100;
           this.addScore(hit.row === 0 ? 150 : 100);
+          this.sfx('boom');
         }
       } else if (this.invuln <= 0 && rectsOverlap(l.x - 2, l.y, 4, 10, this.px, this.H - 36, 24, 20)) {
         l.y = this.H + 100;
@@ -116,6 +118,7 @@ export class GalagaGame extends BaseGame {
 
   private hurt(): void {
     this.setLives(this.lives - 1);
+    this.sfx('hit');
     if (this.lives <= 0) this.finish(false);
     else this.invuln = 2;
   }

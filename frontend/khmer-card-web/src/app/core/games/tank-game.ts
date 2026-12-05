@@ -143,6 +143,7 @@ export class TankGame extends BaseGame {
     const maxBullets = t.ai ? 1 : 2;
     if (this.bullets.filter((b) => b.fromPlayer === !t.ai).length >= (t.ai ? 99 : maxBullets)) return;
     t.cooldown = t.ai ? 1.2 : 0.3;
+    if (!t.ai) this.sfx('shoot');
     this.bullets.push({
       x: t.x + TANK / 2 - 2 + DX[t.dir] * 12,
       y: t.y + TANK / 2 - 2 + DY[t.dir] * 12,
@@ -266,12 +267,14 @@ export class TankGame extends BaseGame {
         this.enemies.splice(idx, 1);
         this.killed++;
         this.addScore(e.color === '#e74c3c' ? 200 : 100);
+        this.sfx('boom');
         return true;
       }
     } else if (this.respawn <= 0 && rectsOverlap(b.x, b.y, 4, 4, this.player.x, this.player.y, TANK, TANK)) {
       if (this.shield > 0) return true;
       this.booms.push({ x: this.player.x + 10, y: this.player.y + 10, t: 0.4 });
       this.setLives(this.lives - 1);
+      this.sfx('hit');
       if (this.lives <= 0) {
         this.finish(false);
       } else {

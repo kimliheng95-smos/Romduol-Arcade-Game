@@ -216,9 +216,11 @@ export class MarioGame extends BaseGame {
       this.bumps.set(`${c},${r}`, 0.15);
       this.coins++;
       this.addScore(200);
+      this.sfx('coin');
     } else if (t === QSHROOM) {
       this.tiles[r][c] = USED;
       this.bumps.set(`${c},${r}`, 0.15);
+      this.sfx('powerup');
       this.mushrooms.push({
         x: c * TS + 2,
         y: (r - 1) * TS + 2,
@@ -292,6 +294,7 @@ export class MarioGame extends BaseGame {
     if (jumpPressed && this.coyote > 0) {
       p.vy = -480 - Math.abs(p.vx) * 0.25;
       this.coyote = 0;
+      this.sfx('jump');
     }
     const g = p.vy < 0 && jumpHeld ? 1100 : 2400;
     p.vy = Math.min(p.vy + g * dt, 640);
@@ -362,6 +365,7 @@ export class MarioGame extends BaseGame {
   private die(): void {
     if (this.dying > 0) return;
     this.setLives(this.lives - 1);
+    this.sfx('hit');
     this.dying = 1.4;
     this.p.vy = -480;
     this.p.vx = 0;
@@ -396,6 +400,7 @@ export class MarioGame extends BaseGame {
           gb.squash = 0.4;
           p.vy = this.held.has('a') || this.held.has('up') ? -480 : -300;
           this.addScore(100);
+          this.sfx('bounce');
         } else {
           this.hurt();
         }
@@ -416,6 +421,7 @@ export class MarioGame extends BaseGame {
         m.gone = true;
         this.setBig(true);
         this.addScore(1000);
+        this.sfx('powerup');
       }
     }
     this.mushrooms = this.mushrooms.filter((m) => !m.gone);
@@ -428,6 +434,7 @@ export class MarioGame extends BaseGame {
         c.got = true;
         this.coins++;
         this.addScore(100);
+        this.sfx('coin');
       }
     }
   }

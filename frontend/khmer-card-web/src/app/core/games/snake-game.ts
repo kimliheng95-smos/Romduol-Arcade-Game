@@ -85,6 +85,7 @@ export class SnakeGame extends BaseGame {
     this.body.unshift({ x: nx, y: ny });
     if (eating) {
       this.addScore(10);
+      this.sfx('eat');
       this.interval = Math.max(0.05, this.interval - 0.003);
       if (this.body.length >= COLS * ROWS) {
         this.finish(true);

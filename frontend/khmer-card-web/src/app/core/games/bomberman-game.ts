@@ -89,6 +89,7 @@ export class BombermanGame extends BaseGame {
   }
 
   private detonate(b: Bomb): void {
+    this.sfx('boom');
     const dirs = [
       [0, 0],
       [1, 0],
@@ -127,6 +128,7 @@ export class BombermanGame extends BaseGame {
       const gy = Math.floor((this.py + 11) / T);
       if (this.bombs.length < 2 && !this.bombs.some((b) => b.gx === gx && b.gy === gy)) {
         this.bombs.push({ gx, gy, fuse: 2.0 });
+        this.sfx('bounce');
       }
     }
 
@@ -183,6 +185,7 @@ export class BombermanGame extends BaseGame {
 
   private hurt(): void {
     this.setLives(this.lives - 1);
+    this.sfx('hit');
     if (this.lives <= 0) {
       this.finish(false);
     } else {

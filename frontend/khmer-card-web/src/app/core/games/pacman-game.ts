@@ -191,6 +191,7 @@ export class PacmanGame extends BaseGame {
       this.grid[ey][ex] = ' ';
       this.dotsLeft--;
       this.addScore(cell === 'o' ? 50 : 10);
+      this.sfx(cell === 'o' ? 'powerup' : 'chomp');
       if (cell === 'o') {
         this.scaredTimer = 6;
         this.combo = 0;
@@ -243,6 +244,7 @@ export class PacmanGame extends BaseGame {
         if (g.scared) {
           this.combo++;
           this.addScore(100 * 2 ** this.combo);
+          this.sfx('eat');
           g.tx = g.home.x;
           g.ty = g.home.y;
           g.dx = 0;
@@ -252,6 +254,7 @@ export class PacmanGame extends BaseGame {
           g.wait = 2.5;
         } else {
           this.setLives(this.lives - 1);
+          this.sfx('hit');
           if (this.lives <= 0) {
             this.finish(false);
           } else {

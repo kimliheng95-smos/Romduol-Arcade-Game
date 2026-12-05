@@ -13,6 +13,7 @@ import {
   resolveKeyAction,
   saveKeyBindings,
 } from '../../../core/games/key-bindings';
+import { soundFx } from '../../../core/games/sound-fx';
 @Component({
   selector: 'app-play-page',
   imports: [],
@@ -37,6 +38,7 @@ export class PlayPage {
   readonly state = signal<GameState>('playing');
   readonly paused = signal(false);
   readonly loading = signal(true);
+  readonly muted = signal(soundFx.isMuted());
   readonly showHelp = signal(true);
   readonly showControls = signal(false);
   readonly listeningAction = signal<Action | null>(null);
@@ -148,6 +150,12 @@ export class PlayPage {
     if (this.game && this.state() === 'playing') {
       this.paused.set(this.game.togglePause());
     }
+  }
+
+  toggleMute(): void {
+    const next = !this.muted();
+    soundFx.setMuted(next);
+    this.muted.set(next);
   }
 
   restart(): void {

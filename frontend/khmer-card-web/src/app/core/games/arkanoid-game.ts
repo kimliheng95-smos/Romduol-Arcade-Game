@@ -86,6 +86,7 @@ export class ArkanoidGame extends BaseGame {
       this.vx = hit * 280;
       this.vy = -Math.min(340, Math.abs(this.vy) + 4);
       this.by = this.H - 38;
+      this.sfx('bounce');
     }
 
     // Brick collisions
@@ -95,6 +96,7 @@ export class ArkanoidGame extends BaseGame {
         br.alive = false;
         this.vy = -this.vy;
         this.addScore(50);
+        this.sfx('clear');
         break;
       }
     }
@@ -107,6 +109,7 @@ export class ArkanoidGame extends BaseGame {
 
     if (this.by > this.H + 16) {
       this.setLives(this.lives - 1);
+      this.sfx('hit');
       if (this.lives <= 0) this.finish(false);
       else this.resetBall();
     }
