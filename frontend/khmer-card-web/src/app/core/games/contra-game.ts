@@ -626,69 +626,93 @@ export class ContraGame extends BaseGame {
   protected draw(ctx: CanvasRenderingContext2D): void {
     const cam = Math.round(this.cam);
 
-    // NES Jungle twilight sky + distant blue mountains
-    ctx.fillStyle = '#050b16';
+    // NES Contra Stage 1: pure black starry night sky + snowy twin peaks
+    ctx.fillStyle = '#000000';
     ctx.fillRect(0, 0, this.W, this.H);
 
-    ctx.fillStyle = '#0b1e36';
-    for (let i = 0; i < 14; i++) {
-      const x = (((i * 280 - cam * 0.25) % 3920) + 3920) % 3920 - 280;
+    // Twinkling NES stars
+    for (let i = 0; i < 48; i++) {
+      const sx = (((i * 173 - cam * 0.12) % this.W) + this.W) % this.W;
+      const sy = 14 + ((i * 59) % 140);
+      ctx.fillStyle = i % 3 === 0 ? '#6ea8ff' : '#ffffff';
+      ctx.fillRect(sx, sy, 2, 2);
+    }
+
+    // Distant snowy peaks (upper left, NES Stage 1)
+    for (let i = 0; i < 6; i++) {
+      const mx = (((i * 640 - cam * 0.18) % 3840) + 3840) % 3840 - 120;
+      ctx.fillStyle = '#7c8899';
       ctx.beginPath();
-      ctx.moveTo(x, WATER_Y);
-      ctx.lineTo(x + 140, 120 + (i % 2) * 30);
-      ctx.lineTo(x + 280, WATER_Y);
+      ctx.moveTo(mx, 160);
+      ctx.lineTo(mx + 42, 72);
+      ctx.lineTo(mx + 84, 160);
+      ctx.fill();
+      ctx.fillStyle = '#f4f7ff';
+      ctx.beginPath();
+      ctx.moveTo(mx + 22, 114);
+      ctx.lineTo(mx + 42, 72);
+      ctx.lineTo(mx + 62, 114);
       ctx.fill();
     }
 
-    // Jungle canopy + trunks
-    ctx.fillStyle = '#0b3d1e';
-    for (let i = 0; i < 36; i++) {
-      const x = (((i * 110 - cam * 0.55) % 3960) + 3960) % 3960 - 110;
-      ctx.fillStyle = '#233b1e';
-      ctx.fillRect(x + 20, 175, 10, 155);
-      ctx.fillStyle = i % 2 ? '#0e4d25' : '#093819';
-      ctx.beginPath();
-      ctx.arc(x + 25, 165 + (i % 3) * 10, 36, 0, Math.PI * 2);
-      ctx.fill();
+    // Dense NES jungle palm treeline behind top ledge
+    for (let i = 0; i < 64; i++) {
+      const x = (((i * 56 - cam * 0.55) % 3584) + 3584) % 3584 - 60;
+      ctx.fillStyle = '#0a3a12';
+      ctx.fillRect(x + 10, 148, 8, 56);
+      ctx.fillStyle = i % 2 ? '#1f7a1f' : '#145c14';
+      ctx.fillRect(x, 134, 28, 18);
+      ctx.fillStyle = '#48b832';
+      ctx.fillRect(x + 4, 130, 20, 8);
     }
 
-    // Animated water at bottom
-    ctx.fillStyle = '#0b47a1';
-    ctx.fillRect(0, WATER_Y, this.W, this.H - WATER_Y);
-    ctx.fillStyle = '#4fc3f7';
+    // Deep NES cobalt water (#2038ec) + white shoreline foam
+    ctx.fillStyle = '#2038ec';
+    ctx.fillRect(0, WATER_Y - 36, this.W, this.H - (WATER_Y - 36));
+    ctx.fillStyle = '#ffffff';
     const wave = Math.floor(this.time * 8) % 24;
     for (let x = -wave; x < this.W; x += 24) {
-      ctx.fillRect(x, WATER_Y + 4, 14, 3);
-      ctx.fillRect(x + 8, WATER_Y + 14, 12, 2);
+      ctx.fillRect(x, WATER_Y - 34, 10, 2);
+      ctx.fillRect(x + 12, WATER_Y - 20, 8, 2);
     }
 
-    // Cliff platforms
+    // Multi-tier rocky cliff faces with NES green grass tops
     for (const pl of PLATFORMS) {
       const x = pl.x - cam;
       if (x > this.W || x + pl.w < 0) continue;
-      const h = pl.ground ? WATER_Y - pl.y : 16;
-      ctx.fillStyle = '#5c3c20';
+      const h = pl.ground ? WATER_Y - pl.y : 22;
+      ctx.fillStyle = '#6b5a1e';
       ctx.fillRect(x, pl.y, pl.w, h);
-      ctx.fillStyle = '#3f2612';
-      for (let gx = 0; gx < pl.w; gx += 28) ctx.fillRect(x + gx, pl.y + 8, 2, Math.max(0, h - 8));
-      ctx.fillStyle = '#38a832';
+      // Rock facets
+      ctx.fillStyle = '#4a3d10';
+      for (let gx = 4; gx < pl.w - 12; gx += 26) {
+        ctx.fillRect(x + gx, pl.y + 10, 18, Math.max(0, Math.min(12, h - 10)));
+        ctx.fillStyle = '#8b772c';
+        ctx.fillRect(x + gx + 2, pl.y + 12, 10, 5);
+        ctx.fillStyle = '#4a3d10';
+      }
+      // Bright NES green grass strip
+      ctx.fillStyle = '#44c028';
       ctx.fillRect(x, pl.y, pl.w, 6);
-      ctx.fillStyle = '#1e6b1a';
+      ctx.fillStyle = '#1e7814';
       ctx.fillRect(x, pl.y + 6, pl.w, 3);
     }
 
-    // Exploding suspension bridges
+    // Silver-grey & red metallic NES suspension bridges
     for (const br of this.bridges) {
       if (!br.intact) continue;
       const x = br.x - cam;
       if (x > this.W || x + br.w < 0) continue;
-      ctx.fillStyle = br.fuse > 0 && Math.floor(this.time * 24) % 2 === 0 ? '#ff6b6b' : '#b87333';
-      ctx.fillRect(x + 1, br.y, br.w - 2, 8);
-      ctx.fillStyle = '#6e3f16';
-      ctx.fillRect(x + 1, br.y + 8, br.w - 2, 4);
-      ctx.fillStyle = '#ddd';
-      ctx.fillRect(x + 4, br.y - 3, 2, 3);
-      ctx.fillRect(x + br.w - 6, br.y - 3, 2, 3);
+      const flash = br.fuse > 0 && Math.floor(this.time * 24) % 2 === 0;
+      ctx.fillStyle = flash ? '#ff7043' : '#d8dce3';
+      ctx.fillRect(x + 1, br.y, br.w - 2, 16);
+      ctx.fillStyle = '#6b7280';
+      ctx.fillRect(x + 1, br.y + 5, br.w - 2, 3);
+      ctx.fillRect(x + 1, br.y + 13, br.w - 2, 3);
+      ctx.fillStyle = '#c0392b';
+      ctx.fillRect(x + 8, br.y + 6, br.w - 16, 4);
+      ctx.fillStyle = '#222';
+      ctx.fillRect(x + 18, br.y + 10, 4, 6);
     }
 
     // Stage 1 Boss: Defense Wall
@@ -796,16 +820,31 @@ export class ContraGame extends BaseGame {
       ctx.arc(b.x - cam, b.y, 3.5, 0, Math.PI * 2);
       ctx.fill();
     }
+    // Billowing NES orange-white puff explosions
     for (const s of this.sparks) {
-      ctx.fillStyle = '#ffb347';
+      const r = s.r * (1 - s.t * 0.45);
+      ctx.fillStyle = '#d94826';
       ctx.beginPath();
-      ctx.arc(s.x - cam, s.y, s.r * (1 - s.t * 0.5), 0, Math.PI * 2);
+      ctx.arc(s.x - cam, s.y, r, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.fillStyle = '#ffb899';
+      ctx.beginPath();
+      ctx.arc(s.x - cam - r * 0.25, s.y - r * 0.2, r * 0.55, 0, Math.PI * 2);
       ctx.fill();
     }
 
-    // NES HUD
+    // NES Medal life icons (top-left)
+    for (let i = 0; i < this.lives; i++) {
+      const mx = 14 + i * 16;
+      ctx.fillStyle = '#3b82f6';
+      ctx.fillRect(mx, 8, 8, 6);
+      ctx.fillStyle = '#e5e7eb';
+      ctx.beginPath();
+      ctx.arc(mx + 4, 18, 4.5, 0, Math.PI * 2);
+      ctx.fill();
+    }
     const wName = this.weapon === 'S' ? 'SPREAD [S]' : this.weapon === 'M' ? 'MACHINE [M]' : 'RIFLE';
-    this.text(ctx, `STAGE 1 JUNGLE · ${wName}`, 12, 20, 12, '#ffe66d');
+    this.text(ctx, `STAGE 1 · ${wName}`, 70, 20, 11, '#ffe66d');
     if (this.cam >= LEVEL_W - this.W - 80 && this.coreHp > 0) {
       this.text(ctx, 'DESTROY THE DEFENSE WALL!', this.W / 2, 24, 13, '#ff6b6b', 'center');
     }
